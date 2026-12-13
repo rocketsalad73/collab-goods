@@ -626,12 +626,7 @@
   .arc-sum{margin:0;font-size:12px;line-height:1.62;color:var(--sub)}
   .arc-src{font-size:9px;color:var(--sub);text-decoration:none;opacity:.9;line-height:1.35}
   .arc-credit{font-size:9px;color:var(--sub);line-height:1.3;opacity:.85}
-  /* v23 — 카드 이미지 위 왼쪽 알약: 기사 발행일 (오른쪽 .arc-date는 출시·기간) */
-  .arc-press{position:absolute;left:10px;bottom:9px;display:inline-flex;align-items:center;gap:4px;
-    background:rgba(10,15,32,.66);color:#fff;border-radius:999px;padding:3px 8px;font-size:9px;font-weight:700;
-    letter-spacing:.02em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-  .arc-press b{font-size:8.5px;font-weight:900;letter-spacing:.05em;color:var(--accent)}
-  :root[data-tone="mint"] .arc-press{border-radius:2px}
+  /* v24 — 앞면 카드의 '기사 YYYY.MM.DD' 알약 제거(.arc-press 규칙 삭제). 오른쪽 .arc-date(출시·기간)만 유지 */
   .arc-foot{border-top:1px solid var(--line-2);padding-top:9px;margin-top:2px}
   .arc-btn{display:inline-flex;align-items:center;gap:5px}
   .arc-btn .n{background:rgba(255,255,255,.24);border-radius:999px;padding:2px 6px;font-size:10px}
@@ -1338,7 +1333,6 @@
         <img src="assets/case_athe.webp" alt="아떼 × 폼폼푸린 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 16<i class="kr">KR</i></span>
         <span class="arc-date">2026.05.31 출시</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.06.09</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="athe">아떼 × 폼폼푸린</button></h3>
@@ -1356,7 +1350,6 @@
         <img src="assets/case_forment.webp" alt="포맨트 × 짱구 에디션 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 15<i class="kr">KR</i></span>
         <span class="arc-date">2024.11.25 출시</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2025.08.25</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="forment">포맨트 × 짱구 에디션</button></h3>
@@ -1374,7 +1367,6 @@
         <img src="assets/case_isoi.webp" alt="아이소이 × 베티붑 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 14<i class="kr">KR</i></span>
         <span class="arc-date">2026.03.03 출시</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.03.17</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="isoi">아이소이 × 베티붑</button></h3>
@@ -1392,7 +1384,6 @@
         <img src="assets/case_compose.webp" alt="컴포즈커피 × 디즈니 스티치 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 13<i class="kr">KR</i></span>
         <span class="arc-date">2025.05.07 출시</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2025.05.22</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="compose">컴포즈커피 × 디즈니 스티치</button></h3>
@@ -1410,7 +1401,6 @@
         <img src="assets/kuji.webp" alt="세븐일레븐 재팬 × 에니마이쿠지 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 12<i class="jp">JP</i></span>
         <span class="arc-date">2026.12.12</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.12.11</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="kuji">세븐일레븐 재팬 × 에니마이쿠지</button></h3>
@@ -1428,7 +1418,6 @@
         <img src="assets/family.webp" alt="패밀리마트 × 치이카와 웨이퍼 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 11<i class="jp">JP</i></span>
         <span class="arc-date">2026.12.07</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.12.07</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="family">패밀리마트 × 치이카와 웨이퍼</button></h3>
@@ -1446,7 +1435,6 @@
         <img src="assets/ce3.webp" alt="3CE × 쿠로미 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 10<i class="jp">JP</i></span>
         <span class="arc-date">2026.10.26 / 11.21</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.11.18</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="ce3">3CE × 쿠로미</button></h3>
@@ -1464,7 +1452,6 @@
         <img src="assets/vt.webp" alt="VT × 폼폼푸린 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 09<i class="jp">JP</i></span>
         <span class="arc-date">2026.10.23 / 11.30</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.12.08</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="vt">VT × 폼폼푸린</button></h3>
@@ -1482,7 +1469,6 @@
         <img src="assets/utena.webp" alt="우테나 × 폼폼푸린 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 08<i class="jp">JP</i></span>
         <span class="arc-date">2026.04.16 / 04.20</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.04.19</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="utena">우테나 × 폼폼푸린</button></h3>
@@ -1500,7 +1486,6 @@
         <img src="assets/kitty.webp" alt="세븐일레븐 × 헬로키티 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 07<i class="kr">KR</i></span>
         <span class="arc-date">2026.02.01–03.14</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.03.06</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="seven_kitty">세븐일레븐 × 헬로키티</button></h3>
@@ -1518,7 +1503,6 @@
         <img src="assets/spao.webp" alt="스파오 × 먼작귀 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 06<i class="kr">KR</i></span>
         <span class="arc-date">2026.10</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.11.15</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="spao">스파오 × 먼작귀</button></h3>
@@ -1536,7 +1520,6 @@
         <img src="assets/mcd.webp" alt="맥도날드 × 치이카와 해피밀 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 05<i class="kr">KR</i></span>
         <span class="arc-date">2026.12.10 / 12.17</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.12.11</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="mcd">맥도날드 × 치이카와 해피밀</button></h3>
@@ -1554,7 +1537,6 @@
         <img src="assets/emart24.webp" alt="이마트24 × 재혼 황후 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 04<i class="kr">KR</i></span>
         <span class="arc-date">2026.11.02–11.16</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.11.12</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="emart24">이마트24 × 재혼 황후</button></h3>
@@ -1572,7 +1554,6 @@
         <img src="assets/cvs.webp" alt="편의점 4사 × 캐릭터 기획세트 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 03<i class="kr">KR</i></span>
         <span class="arc-date">2026.11.01–11</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.11.15</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="cvs">편의점 4사 × 캐릭터 기획세트</button></h3>
@@ -1590,7 +1571,6 @@
         <img src="assets/oliveyoung.webp" alt="올리브영 × 산리오캐릭터즈 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 02<i class="kr">KR</i></span>
         <span class="arc-date">2026.08.30–09.30</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.11.16</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="oliveyoung">올리브영 × 산리오캐릭터즈</button></h3>
@@ -1608,7 +1588,6 @@
         <img src="assets/thesaem.webp" alt="더샘 × 먼작귀 콜라보 실제 보도·공식 이미지" loading="lazy" decoding="async">
         <span class="arc-tag">CASE 01<i class="kr">KR</i></span>
         <span class="arc-date">2026.11.01 출시</span>
-        <span class="arc-press"><b>기사</b><span data-no-i18n>2026.12.10</span></span>
       </button>
       <div class="arc-body">
         <h3 class="arc-brand"><button type="button" data-detail="thesaem">더샘 × 먼작귀</button></h3>
@@ -1732,7 +1711,6 @@
           <li><b>장소</b><span>나고야 PARCO 니시칸 8F</span></li>
           <li><b>기간</b><span>12.11–’27.1.11 · 32<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>한정 식빵·마스코트</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.24</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E5%8F%A4%E5%B1%8BPARCO" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -1761,7 +1739,6 @@
           <li><b>장소</b><span>나고야 PARCO 니시칸 8F</span></li>
           <li><b>기간</b><span>12.11–’27.1.11 · 32<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>스웻·토트백·홈굿즈</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.27</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E5%8F%A4%E5%B1%8BPARCO" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -1790,7 +1767,6 @@
           <li><b>장소</b><span>용산 아이파크몰 6F</span></li>
           <li><b>기간</b><span>12.11–’27.1.10 · 31<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>한정 MD 65종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.08</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%EC%A0%90%20%ED%8C%9D%EC%BD%98D%EC%8A%A4%ED%80%98%EC%96%B4" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -1819,7 +1795,6 @@
           <li><b>장소</b><span>AK플라자 홍대 2F</span></li>
           <li><b>기간</b><span>12.11–’27.1.10 · 31<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>해외 한정 7종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.17</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/AK%ED%94%8C%EB%9D%BC%EC%9E%90%20%ED%99%8D%EB%8C%80" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -1848,7 +1823,6 @@
           <li><b>장소</b><span>도쿄 캐릭터 스트리트 B1</span></li>
           <li><b>기간</b><span>12.11–’27.1.7 · 28<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>봉제 15종·씰 4종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.02</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -1877,7 +1851,6 @@
           <li><b>장소</b><span>이케부쿠로 PARCO 6F</span></li>
           <li><b>기간</b><span>12.11–’27.1.11 · 32<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>작가 50인 전시</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.08</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%A0%E8%A2%8BPARCO" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -1906,7 +1879,6 @@
           <li><b>장소</b><span>무신사 엠프티 성수</span></li>
           <li><b>기간</b><span>12.10–12.16 · 7<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>피규어·키링·패션</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.07</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%97%A0%ED%94%84%ED%8B%B0%20%EC%84%B1%EC%88%98" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -1935,7 +1907,6 @@
           <li><b>장소</b><span>유라쿠초 마루이 8F</span></li>
           <li><b>기간</b><span>12.9–’27.1.19 · 42<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>캔배지·홀로카드 18종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.26</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%89%E6%A5%BD%E7%94%BA%E3%83%9E%E3%83%AB%E3%82%A4" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -1964,7 +1935,6 @@
           <li><b>장소</b><span>성수 에스팩토리 D동</span></li>
           <li><b>기간</b><span>12.8–’27.1.31 · 55<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>포토존 4곳·티셔츠 체험</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.09</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%97%90%EC%8A%A4%ED%8C%A9%ED%86%A0%EB%A6%AC%20%EC%84%B1%EC%88%98" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -1993,7 +1963,6 @@
           <li><b>장소</b><span>신세계 센텀시티 B1</span></li>
           <li><b>기간</b><span>12.4–12.13 · 10<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>굿즈 150여 종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.07</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2022,7 +1991,6 @@
           <li><b>장소</b><span>오사카 스테이션 시티</span></li>
           <li><b>기간</b><span>12.4–12.17 · 14<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>스탬프 6곳·한정 굿즈</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.27</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%82%B7%E3%83%86%E3%82%A3" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -2051,7 +2019,6 @@
           <li><b>장소</b><span>더현대 대구 9F</span></li>
           <li><b>기간</b><span>12.4–12.15 · 12<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>캐리어 59,800원</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.04</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80%20%EB%8C%80%EA%B5%AC" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2080,7 +2047,6 @@
           <li><b>장소</b><span>롯데월드몰 2F</span></li>
           <li><b>기간</b><span>12.3–12.16 · 14<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>7,000~19,800원</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.30</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2109,7 +2075,6 @@
           <li><b>장소</b><span>용산 아이파크몰 3F</span></li>
           <li><b>기간</b><span>12.2–12.27 · 26<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>한국 한정 MD</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.02</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%EC%A0%90" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2138,7 +2103,6 @@
           <li><b>장소</b><span>용산 아이파크몰 3F</span></li>
           <li><b>기간</b><span>12.1–12.15 · 15<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>랜덤 키링·1돈 골드바</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.01</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%EC%A0%90" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2167,7 +2131,6 @@
           <li><b>장소</b><span>영등포 타임스퀘어 B1</span></li>
           <li><b>기간</b><span>11.30–12.13 · 14<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>5·10·20·30만원 특전</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.30</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%ED%83%80%EC%9E%84%EC%8A%A4%ED%80%98%EC%96%B4%20%EC%98%81%EB%93%B1%ED%8F%AC" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2196,7 +2159,6 @@
           <li><b>장소</b><span>더현대 서울 5F</span></li>
           <li><b>기간</b><span>11.27–’27.1.10 · 45<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>봉제·키링·문구</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.07</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2225,7 +2187,6 @@
           <li><b>장소</b><span>도쿄역 이치반가이 B1</span></li>
           <li><b>기간</b><span>11.27–12.24 · 28<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>마스코트 12종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.12</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -2254,7 +2215,6 @@
           <li><b>장소</b><span>용산 아이파크몰 6F</span></li>
           <li><b>기간</b><span>11.25–12.27 · 33<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>시즌 한정 굿즈</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.24</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%EC%A0%90" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2283,7 +2243,6 @@
           <li><b>장소</b><span>롯데월드 어드벤처·부산</span></li>
           <li><b>기간</b><span>11.21–’27.3.1 · 101<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>띠부씰 미션 3종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.03</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%20%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2312,7 +2271,6 @@
           <li><b>장소</b><span>선텍시티 아트리움</span></li>
           <li><b>기간</b><span>11.12–12.27 · 46<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>S$29~35 굿즈</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.02</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://www.google.com/maps/search/?api=1&amp;query=Suntec%20City%20Singapore" rel="noopener noreferrer">구글지도 <i aria-hidden="true">↗</i></a>
@@ -2341,7 +2299,6 @@
           <li><b>장소</b><span>성수 스테이지 비밀</span></li>
           <li><b>기간</b><span>10.17–’27.1.24 · 100<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>체험 6존·QR 21종</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.12.09</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%20%EB%B9%84%EB%B0%80%20%EC%84%B1%EC%88%98" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2370,7 +2327,6 @@
           <li><b>장소</b><span>용산 아이파크몰 6F</span></li>
           <li><b>기간</b><span>10.9–12.31 · 84<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>IP 12종+ 블라인드박스</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.10.12</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%EC%A0%90" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2399,7 +2355,6 @@
           <li><b>장소</b><span>더현대 서울 B1</span></li>
           <li><b>기간</b><span>12.15–12.31 · 17<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>키링 18,900원·쿠지 8,500원</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.27</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80%20%EC%84%9C%EC%9A%B8" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
@@ -2428,7 +2383,6 @@
           <li><b>장소</b><span>더현대 대구 9F</span></li>
           <li><b>기간</b><span>11.13–11.29 · 17<i class="u">일</i></span></li>
           <li><b>굿즈</b><span>한복 에디션</span></li>
-          <li><b>기사</b><span data-no-i18n>2026.11.13</span></li>
         </ul>
         <div class="nc-foot">
           <a class="map-go" href="https://map.naver.com/p/search/%EB%8D%94%ED%98%84%EB%8C%80%20%EB%8C%80%EA%B5%AC" rel="noopener noreferrer">네이버지도 <i aria-hidden="true">↗</i></a>
