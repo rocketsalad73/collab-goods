@@ -3721,10 +3721,25 @@ window.__I18N_DICT = {"캐릭터 콜라보 & 굿즈 턴키 매거진":["Characte
   function idx(l) { return l === "en" ? 0 : (l === "ja" ? 1 : -1); }
   function lookup(ko) {
     if (LANG === "ko") return null;
-    var v = Object.prototype.hasOwnProperty.call(DICT, ko) ? DICT[ko] : null;
+    /* v28 — 노드 텍스트는 태그 경계에서 앞뒤 공백이 붙는다("…카드를 누르면 ").
+       사전 키는 다듬은 문자열로 넣었으므로, 정확히 맞지 않으면 다듬은 키로 한 번 더 찾고
+       원문의 앞뒤 공백은 번역문에 그대로 붙여 인라인 간격을 유지한다. */
+    var key = ko, v = Object.prototype.hasOwnProperty.call(DICT, ko) ? DICT[ko] : null;
+    if (!v) {
+      var t = ko.replace(/^\s+|\s+$/g, "");
+      if (t && Object.prototype.hasOwnProperty.call(DICT, t)) { v = DICT[t]; key = t; }
+    }
+    if (!v) {
+      var c = ko.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (c && Object.prototype.hasOwnProperty.call(DICT, c)) { v = DICT[c]; key = c; }
+    }
     if (!v) return null;
     var s = v[idx(LANG)];
-    return (typeof s === "string" && s.length) ? s : null;
+    if (typeof s !== "string" || !s.length) return null;
+    if (key !== ko) {
+      s = (/^\s/.test(ko) ? " " : "") + s + (/\s$/.test(ko) ? " " : "");
+    }
+    return s;
   }
   function t(ko) { var s = lookup(ko); return s === null ? ko : s; }
   function tf(ko, n) { return t(ko).replace(/\{n\}/g, String(n)).replace(/\{q\}/g, String(n)); }
