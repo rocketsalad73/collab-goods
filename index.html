@@ -1357,6 +1357,251 @@
   .ip-chap-n::before{content:" · ";color:var(--sub);opacity:.7}
   /* EN 에서는 h3 아래 영문 원제가 이름과 같아지므로 숨긴다(JA·KO 에서는 원제를 그대로 보여준다) */
   :root[data-lang="en"] .ipl-body h3 span{display:none}
+/* ══════════════════════════════════════════════════════════════════════
+   화이트 박스 — '4각형 + 검정 테두리' 화이트 모드 (적용 전 미리보기용)
+   2026-12-14 · COLLAB × GOODS
+
+   · 범위: 화이트 모드 전체 = :root:not([data-mode="dark"])
+           → 라벤더 / 민트 / 옐로우 세 컬러 톤 모두 같은 규칙을 받는다.
+   · 다크 모드(:root[data-mode="dark"])는 건드리지 않는다.
+   · 기준: 민트 화이트 모드(IMG_0695)의 '각진 판 + 오프셋 그림자'를
+           세 톤 공통으로 올리고, 테두리만 진한 검정(#141414)으로 통일.
+   · 이 파일은 미리보기(preview.html)에 그대로 들어간다.
+     실제 반영 시에는 같은 블록을 빌드 CSS 맨 끝(extra.css.tpl 마지막)에 붙이면 된다.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. 화이트 모드 공통 값 ─────────────────────────────────────────── */
+:root:not([data-mode="dark"]){
+  --wb-ink:#141414;                    /* 테두리·그림자 검정 */
+  --wb-line:#141414;
+  --wb-shadow:4px 4px 0 var(--wb-ink); /* 카드 */
+  --wb-shadow-sm:2px 2px 0 var(--wb-ink); /* 칩·버튼 */
+  --wb-shadow-lg:5px 5px 0 var(--wb-ink);
+  --wb-r-card:3px;
+  --wb-r-chip:2px;
+
+  /* 사이트가 이미 쓰는 변수도 같이 눌러 둔다(따로 지정 안 한 요소까지 자동 적용) */
+  --r-xl:4px;
+  --r-lg:3px;
+  --r-md:2px;
+  --r-sm:2px;
+  --shadow:var(--wb-shadow);
+  --shadow-lg:var(--wb-shadow-lg);
+  --brand-shadow:var(--wb-shadow);
+  --brand-shadow-sm:var(--wb-shadow-sm);
+  --cta-shadow:var(--wb-shadow);
+}
+
+/* ── 2. 카드 — 2px 검정 테두리 · 3px 모서리 · 4px 오프셋 그림자 ──────── */
+:root:not([data-mode="dark"]) .jump,
+:root:not([data-mode="dark"]) .arc-card,
+:root:not([data-mode="dark"]) .news-card,
+:root:not([data-mode="dark"]) .why,
+:root:not([data-mode="dark"]) .lup,
+:root:not([data-mode="dark"]) .g-card,
+:root:not([data-mode="dark"]) .gd-card,
+:root:not([data-mode="dark"]) .gcx-card,
+:root:not([data-mode="dark"]) .bep-calc,
+:root:not([data-mode="dark"]) .cmp,
+:root:not([data-mode="dark"]) .ipl,
+:root:not([data-mode="dark"]) .mkt-stat,
+:root:not([data-mode="dark"]) .nstat,
+:root:not([data-mode="dark"]) .news-note,
+:root:not([data-mode="dark"]) .dt-hero,
+:root:not([data-mode="dark"]) .data-wrap,
+:root:not([data-mode="dark"]) .cta-strip{
+  border:2px solid var(--wb-ink);
+  border-radius:var(--wb-r-card);
+  box-shadow:var(--wb-shadow);
+}
+/* 작은 지표 상자(47·43·3·1)는 그림자를 한 단계 가볍게 */
+:root:not([data-mode="dark"]) .ip-stat-c{
+  border:2px solid var(--wb-ink);
+  border-radius:var(--wb-r-card);
+  box-shadow:var(--wb-shadow-sm);
+}
+/* 브랜드/강조 카드도 테두리는 같은 검정으로 (배경색은 그대로) */
+:root:not([data-mode="dark"]) .jump.is-brand,
+:root:not([data-mode="dark"]) .jump.is-accent{border-color:var(--wb-ink)}
+
+/* ── 3. 안쪽 판·상자 — 1.5px 검정 · 2px 모서리 (그림자 없음) ─────────── */
+:root:not([data-mode="dark"]) .arc-media,
+:root:not([data-mode="dark"]) .gd-media,
+:root:not([data-mode="dark"]) .nc-media,
+:root:not([data-mode="dark"]) .ipl-plate,
+:root:not([data-mode="dark"]) .lnc-media,
+:root:not([data-mode="dark"]) .lup-media,
+:root:not([data-mode="dark"]) .lup-mark,
+:root:not([data-mode="dark"]) .arc-point,
+:root:not([data-mode="dark"]) .nc-point,
+:root:not([data-mode="dark"]) .nc-facts>div,
+:root:not([data-mode="dark"]) .g-ico,
+:root:not([data-mode="dark"]) .gcx-head,
+:root:not([data-mode="dark"]) .gd-spec,
+:root:not([data-mode="dark"]) .gd-more,
+:root:not([data-mode="dark"]) .sum-box,
+:root:not([data-mode="dark"]) .result,
+:root:not([data-mode="dark"]) .cp-row,
+:root:not([data-mode="dark"]) .cp-raw,
+:root:not([data-mode="dark"]) .dt-split,
+:root:not([data-mode="dark"]) .dt-block,
+:root:not([data-mode="dark"]) .dt-box,
+:root:not([data-mode="dark"]) .dt-table,
+:root:not([data-mode="dark"]) .nd-goods,
+:root:not([data-mode="dark"]) .nd-shot,
+:root:not([data-mode="dark"]) .fig,
+:root:not([data-mode="dark"]) .dr-nav a,
+:root:not([data-mode="dark"]) .ip-row,
+:root:not([data-mode="dark"]) .arc-empty,
+:root:not([data-mode="dark"]) .btn-quote{
+  border:1.5px solid var(--wb-ink);
+  border-radius:var(--wb-r-chip);
+}
+:root:not([data-mode="dark"]) .ipl-plate{border-color:#141414}
+:root:not([data-mode="dark"]) .mkt-stat,
+:root:not([data-mode="dark"]) .nstat{border-color:var(--wb-ink)}
+
+/* ── 4. 칩·탭·버튼·입력 — 1.5px 검정 · 2px 모서리 ───────────────────── */
+:root:not([data-mode="dark"]) .nav-strip a,
+:root:not([data-mode="dark"]) .tab,
+:root:not([data-mode="dark"]) .n-tab,
+:root:not([data-mode="dark"]) .ipf,
+:root:not([data-mode="dark"]) .ipc,
+:root:not([data-mode="dark"]) .chip,
+:root:not([data-mode="dark"]) .btn,
+:root:not([data-mode="dark"]) .arc-btn,
+:root:not([data-mode="dark"]) .arc-tag,
+:root:not([data-mode="dark"]) .arc-date,
+:root:not([data-mode="dark"]) .arc-region,
+:root:not([data-mode="dark"]) .kpi,
+:root:not([data-mode="dark"]) .nc-tag,
+:root:not([data-mode="dark"]) .nc-owned,
+:root:not([data-mode="dark"]) .nc-badge,
+:root:not([data-mode="dark"]) .nc-btn,
+:root:not([data-mode="dark"]) .nc-upd,
+:root:not([data-mode="dark"]) .nc-reg,
+:root:not([data-mode="dark"]) .ipl-btn,
+:root:not([data-mode="dark"]) .ipl-no,
+:root:not([data-mode="dark"]) .lup-btn,
+:root:not([data-mode="dark"]) .lup-tag,
+:root:not([data-mode="dark"]) .lup-chips li,
+:root:not([data-mode="dark"]) .ipl-chips li,
+:root:not([data-mode="dark"]) .chip0,
+:root:not([data-mode="dark"]) .chip1,
+:root:not([data-mode="dark"]) .dr-tags span,
+:root:not([data-mode="dark"]) .gcx-no,
+:root:not([data-mode="dark"]) .fh-reset,
+:root:not([data-mode="dark"]) .ae-btn,
+:root:not([data-mode="dark"]) .prompt-link,
+:root:not([data-mode="dark"]) .ph,
+:root:not([data-mode="dark"]) .go-pill,
+:root:not([data-mode="dark"]) .src-go,
+:root:not([data-mode="dark"]) .map-go,
+:root:not([data-mode="dark"]) .dt-arts a,
+:root:not([data-mode="dark"]) .dt-more-btn,
+:root:not([data-mode="dark"]) .dt-copy-btn,
+:root:not([data-mode="dark"]) .fq-in,
+:root:not([data-mode="dark"]) .fs-sel,
+:root:not([data-mode="dark"]) .field input,
+:root:not([data-mode="dark"]) .field textarea,
+:root:not([data-mode="dark"]) .bep-inputs input,
+:root:not([data-mode="dark"]) .bep-out,
+:root:not([data-mode="dark"]) .sheet-close,
+:root:not([data-mode="dark"]) .nd-acc b,
+:root:not([data-mode="dark"]) .ip-mark,
+:root:not([data-mode="dark"]) .sheet-grip{
+  border:1.5px solid var(--wb-ink);
+  border-radius:var(--wb-r-chip);
+  box-shadow:none;
+}
+:root:not([data-mode="dark"]) .fq-in,
+:root:not([data-mode="dark"]) .fs-sel{height:auto;min-height:42px}
+:root:not([data-mode="dark"]) .fq-in:focus,
+:root:not([data-mode="dark"]) .fs-sel:focus{
+  border-color:var(--wb-ink);
+  box-shadow:0 0 0 3px var(--brand-soft);
+}
+:root:not([data-mode="dark"]) .sheet-grip{border:0;background:var(--wb-ink);height:4px}
+
+/* 선택·주요 버튼만 오프셋 그림자를 준다 (레퍼런스의 '한국어' 칩처럼) */
+:root:not([data-mode="dark"]) .ipf.is-on,
+:root:not([data-mode="dark"]) .tab[aria-selected="true"],
+:root:not([data-mode="dark"]) .n-tab[aria-selected="true"],
+:root:not([data-mode="dark"]) .btn-inq,
+:root:not([data-mode="dark"]) .arc-btn,
+:root:not([data-mode="dark"]) .ipl-btn,
+:root:not([data-mode="dark"]) .lup-btn,
+:root:not([data-mode="dark"]) .nc-btn,
+:root:not([data-mode="dark"]) .btn-quote,
+:root:not([data-mode="dark"]) .prompt-link,
+:root:not([data-mode="dark"]) .ae-btn{
+  box-shadow:var(--wb-shadow-sm);
+}
+:root:not([data-mode="dark"]) .ipf.is-on{border-color:var(--wb-ink)}
+:root:not([data-mode="dark"]) .tab[aria-selected="true"],
+:root:not([data-mode="dark"]) .n-tab[aria-selected="true"]{border-color:var(--wb-ink)}
+:root:not([data-mode="dark"]) .btn-inq{border-color:var(--wb-ink)}
+:root:not([data-mode="dark"]) .arc-btn:hover,
+:root:not([data-mode="dark"]) .ipl-btn:hover,
+:root:not([data-mode="dark"]) .ipf:hover,
+:root:not([data-mode="dark"]) .tab:hover,
+:root:not([data-mode="dark"]) .btn:hover{border-color:var(--wb-ink)}
+
+/* ── 5. 헤더 컬러·언어 필 — 각진 상자, 선택된 칸만 그림자 ────────────── */
+:root:not([data-mode="dark"]) .tone-sw,
+:root:not([data-mode="dark"]) .lang-sw{
+  border:1.5px solid var(--wb-ink);
+  border-radius:var(--wb-r-chip);
+  padding:2px;
+  gap:2px;
+  background:var(--cream-2);
+}
+:root:not([data-mode="dark"]) .tone-sw button,
+:root:not([data-mode="dark"]) .lang-sw button{border-radius:1px}
+:root:not([data-mode="dark"]) .tone-sw button[aria-pressed="true"],
+:root:not([data-mode="dark"]) .lang-sw button[aria-pressed="true"]{
+  background:var(--card);
+  border:1.5px solid var(--wb-ink);
+  border-radius:1px;
+  box-shadow:var(--wb-shadow-sm);
+}
+
+/* ── 6. 상단 히어로 카드 — 모서리·그림자 고정(호버 포함) ─────────────── */
+:root:not([data-mode="dark"]) .jump:hover,
+:root:not([data-mode="dark"]) .ipl:hover,
+:root:not([data-mode="dark"]) .lup:hover{
+  border-color:var(--wb-ink);
+  box-shadow:var(--wb-shadow-lg);
+}
+:root:not([data-mode="dark"]) .jump:active,
+:root:not([data-mode="dark"]) .ipl:active{box-shadow:var(--wb-shadow)}
+
+/* ── 7. 하단 고정 바 ────────────────────────────────────────────────── */
+:root:not([data-mode="dark"]) .bar{
+  border-top:2px solid var(--wb-ink);
+  box-shadow:0 -3px 0 rgba(20,20,20,.10);
+  background:var(--card);
+}
+:root:not([data-mode="dark"]) .bar .btn{border-color:var(--wb-ink)}
+:root:not([data-mode="dark"]) .bar .btn-inq{box-shadow:var(--wb-shadow-sm)}
+
+/* ── 8. 바텀시트 — 위쪽 두 모서리만 살짝 ────────────────────────────── */
+:root:not([data-mode="dark"]) .sheet{
+  border:2px solid var(--wb-ink);
+  border-bottom:0;
+  border-radius:4px 4px 0 0;
+  box-shadow:0 -5px 0 rgba(20,20,20,.16);
+}
+:root:not([data-mode="dark"]) .sheet-head{border-bottom:1.5px solid var(--wb-ink)}
+
+/* ── 9. 표 — 머리줄만 검정 헤어라인 ─────────────────────────────────── */
+:root:not([data-mode="dark"]) .nd-goods th,
+:root:not([data-mode="dark"]) .dt-table th{border-bottom:1.5px solid var(--wb-ink)}
+:root:not([data-mode="dark"]) .nd-goods td,
+:root:not([data-mode="dark"]) .dt-table td{border-bottom:1px solid var(--line)}
+
+/* ── 10. 섹션 구분 헤어라인은 가볍게 유지 (레퍼런스와 동일) ──────────── */
+:root:not([data-mode="dark"]) .nav-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
