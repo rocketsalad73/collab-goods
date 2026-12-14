@@ -135,52 +135,55 @@
   }
   /* ── 2안 · 민트 + 다크 차콜 (다크) ── */
   
-  /* ── v18 · 옐로우 + 딥 틸 (라이트) — 버터·머스타드 팔레트 ── */
+  /* ── 옐로우 — 2안 '스포티 골드' (라이트) · 카나리아 골드 + 스카이 블루 ──
+     2026-12-14 사용자가 다크·일반 모두 2안을 골라, _yellow_palette_preview/palette.css
+     [data-pal="2"] 라이트 값을 그대로 옮겼다. 모서리·그림자(--r-* · --shadow* ·
+     --brand-shadow* · --cta-shadow)는 '화이트 박스 v2(IMG_0696)' 값을 그대로 쓰므로 건드리지 않는다. */
   :root[data-tone="yellow"]{
-    --cream:#FDFAF0;
-    --cream-2:#F8F1DC;
+    --cream:#FFFEF8;
+    --cream-2:#FBF8EE;
     --card:#FFFFFF;
-    --ink:#221D0F;
-    --sub:#6F664C;
-    --line:#EADFBD;
-    --line-2:#F4ECD6;
+    --ink:#1B1810;
+    --sub:#6C6656;
+    --line:#E8E2CE;
+    --line-2:#F2EEE0;
     --card-bw:1px;
 
-    --brand:#96680A;
-    --brand-fill:#F5B800;
-    --brand-fill-deep:#DB9F00;
-    --brand-soft:#FEF3C7;
-    --brand-ink:#6B4700;
-    --brand-bright:#FFD34D;
-    --on-brand:#241C00;
-    --on-brand-soft:rgba(36,28,0,.84);
+    --brand:#8A6A00;
+    --brand-fill:#FFCC00;
+    --brand-fill-deep:#E6B800;
+    --brand-soft:#FFF3C4;
+    --brand-ink:#6A5000;
+    --brand-bright:#FFDB4D;
+    --on-brand:#171200;
+    --on-brand-soft:rgba(23,18,0,.82);
     --brand-shadow:0 6px 16px rgba(217,155,0,.30);
     --brand-shadow-sm:0 5px 14px rgba(217,155,0,.26);
 
-    --accent:#2C6A5F;
-    --accent-soft:#DCF2EC;
-    --accent-pale:#F0FAF7;
-    --accent-ink:#1B4A41;
-    --accent-mid:#8FD5C6;
-    --accent-line:rgba(44,106,95,.34);
+    --accent:#0284C7;
+    --accent-soft:#D6ECFA;
+    --accent-pale:#EEF8FF;
+    --accent-ink:#075985;
+    --accent-mid:#57B8E8;
+    --accent-line:rgba(2,132,199,.34);
 
-    --hero-1:rgba(245,184,0,.16);
-    --hero-2:rgba(44,106,95,.10);
-    --mark-1:#E3AC22;
-    --mark-2:#B67C00;
+    --hero-1:rgba(255,204,0,.16);
+    --hero-2:rgba(2,132,199,.10);
+    --mark-1:#FFCC00;
+    --mark-2:#C9A300;
     --mark-shadow:drop-shadow(0 3px 6px rgba(180,130,0,.28));
-    --logo-ink:#221D0F;
-    --logo-dot:#FFFDF5;
-    --logo-edge:#221D0F;
-    --logo-shade:#FFE08A;
-    --logo-crease:#C9B67B;
-    --cta-from:#FFD24D;
-    --cta-to:#E9A400;
+    --logo-ink:#1B1810;
+    --logo-dot:#FFFFFF;
+    --logo-edge:#1B1810;
+    --logo-shade:#FFCC00;
+    --logo-crease:#CBBE8A;
+    --cta-from:#FFD633;
+    --cta-to:#E0B400;
     --cta-shadow:0 16px 34px rgba(200,140,0,.26);
-    --select-bg:#221D0F;
-    --select-fg:#FDFAF0;
-    --select-accent:#F5B800;
-    --focus:rgba(217,155,0,.62);
+    --select-bg:#1B1810;
+    --select-fg:#FFFFFF;
+    --select-accent:#FFCC00;
+    --focus:rgba(190,160,0,.62);
     --danger:#B3261E;
     --sheet-scrim:rgba(28,24,10,.55);
 
@@ -548,49 +551,50 @@
       --bar-bg:rgba(16,22,20,.95);
       --hl:rgba(79,224,190,.45);}
 
-  :root[data-mode="dark"][data-tone="yellow"]{--cream:#000000;
-      --cream-2:#0B0B0B;
-      --card:#141414;
-      --ink:#FBF4E0;
-      --sub:#B3A98C;
-      --line:#2E2E2E;
-      --line-2:#1E1E1E;
+  /* ── 옐로우 — 2안 '스포티 골드' (다크) · 카나리아 골드 + 스카이 블루 ── */
+  :root[data-mode="dark"][data-tone="yellow"]{--cream:#0A0A0D;
+      --cream-2:#121216;
+      --card:#17171C;
+      --ink:#F6F2E6;
+      --sub:#ADA797;
+      --line:#2A2A33;
+      --line-2:#1C1C22;
 
-      --brand:#FFCB3D;
-      --brand-fill:#F5B800;
-      --brand-fill-deep:#FFCB3D;
-      --brand-soft:#3B2F10;
-      --brand-ink:#FFE6A3;
-      --brand-bright:#FFD86B;
-      --on-brand:#241C00;
-      --on-brand-soft:rgba(36,28,0,.84);
+      --brand:#FFC800;
+      --brand-fill:#FFC800;
+      --brand-fill-deep:#FFD84D;
+      --brand-soft:#332B00;
+      --brand-ink:#FFC800;
+      --brand-bright:#FFD84D;
+      --on-brand:#1A1400;
+      --on-brand-soft:rgba(26,20,0,.82);
       --brand-shadow:0 6px 16px rgba(0,0,0,.45);
       --brand-shadow-sm:0 5px 14px rgba(0,0,0,.40);
 
-      --accent:#8EDDD0;
-      --accent-soft:#123330;
-      --accent-pale:#0F2825;
-      --accent-ink:#C9F4EC;
-      --accent-mid:#8EDDD0;
-      --accent-line:rgba(142,221,208,.28);
+      --accent:#5CC8FF;
+      --accent-soft:#07283A;
+      --accent-pale:#051E2C;
+      --accent-ink:#BFE9FF;
+      --accent-mid:#5CC8FF;
+      --accent-line:rgba(92,200,255,.30);
 
-      --hero-1:rgba(245,184,0,.22);
-      --hero-2:rgba(142,221,208,.10);
-      --mark-1:#FFD24D;
-      --mark-2:#FFE6A3;
+      --hero-1:rgba(255,200,0,.20);
+      --hero-2:rgba(92,200,255,.10);
+      --mark-1:#FFC800;
+      --mark-2:#FFD84D;
       --mark-shadow:drop-shadow(0 3px 8px rgba(0,0,0,.55));
-      --logo-ink:#FBF4E0;
-      --logo-dot:#FFF8E3;
-      --logo-edge:#0C0A05;
-      --logo-shade:#FFD98A;
-      --logo-crease:#7E7150;
-      --cta-from:#EEB100;
-      --cta-to:#B97C00;
+      --logo-ink:#F6F2E6;
+      --logo-dot:#0A0A0D;
+      --logo-edge:#05050A;
+      --logo-shade:#FFC800;
+      --logo-crease:#6E5F1E;
+      --cta-from:#FFC800;
+      --cta-to:#C79B00;
       --cta-shadow:0 16px 34px rgba(0,0,0,.45);
-      --select-bg:#FBF4E0;
-      --select-fg:#221D0F;
-      --select-accent:#F5B800;
-      --focus:rgba(255,203,61,.80);
+      --select-bg:#F6F2E6;
+      --select-fg:#141008;
+      --select-accent:#FFC800;
+      --focus:rgba(255,200,0,.78);
       --danger:#FF9E8E;
       --sheet-scrim:rgba(0,0,0,.80);
 
@@ -1072,7 +1076,7 @@
   .lang-sw button[aria-pressed="true"] i{background:var(--brand)}
   .tone-sw button[data-tone="lavender"] i{background:#7C5CFC}
   .tone-sw button[data-tone="mint"] i{background:#00C49A}
-  .tone-sw button[data-tone="yellow"] i{background:#F5B800}
+  .tone-sw button[data-tone="yellow"] i{background:#FFC800}
   .tone-sw button[aria-pressed="true"],.lang-sw button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
   .tone-sw button:active,.lang-sw button:active{transform:scale(.97)}
   /* v30 — 다크 모드에서 선택된 컬러 칩: 헤더 배경과 구분되도록 브랜드 톤 칩으로 */
@@ -1396,9 +1400,10 @@
   --cta-shadow:var(--wb-shadow);
 }
 
-/* ── 1b. 라벤더·옐로우 바탕 — 누런·탁한 기 없이 깨끗한 오프화이트 ──── */
-:root:not([data-mode="dark"])[data-tone="lavender"],
-:root:not([data-mode="dark"])[data-tone="yellow"]{
+/* ── 1b. 라벤더 바탕 — 보랏빛 기 없이 깨끗한 오프화이트 ────
+   (옐로우는 2026-12-14 부터 2안 '스포티 골드' 자체 바탕값을 base.css 에서 쓴다.
+    --cream/--line/--sub/--bar-bg 를 여기서 덮으면 2안 팔레트가 반쯤만 먹는다.) */
+:root:not([data-mode="dark"])[data-tone="lavender"]{
   --cream:#F8F9FA;
   --cream-2:#F1F3F5;
   --line:#E3E6E9;
@@ -1644,6 +1649,28 @@
 
 /* 바 고정 버튼의 ⚡ 는 IMG_0696 처럼 노랑으로 */
 :root:not([data-mode="dark"]) .bar .btn-quote .b-ico{color:#FFC227}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v34 — 옐로우 2안(스포티 골드) · 일반(화이트) 모드 CTA 스트립 버튼 대비 보정
+   2026-12-14 · 발견: 화이트 모드 검수 중. 화이트 박스 v2 의 CTA 규칙이 민트
+   (어두운 CTA 바탕)를 기준으로 쓰여 있어, 노란 CTA 바탕에서는
+     · .btn-quote = 흰 글자 + 흰 16% 바탕 → 거의 안 보임
+     · .btn-inq   = 흰 바탕 + 노란 글자(--cta-to) → 대비 낮음
+   이 된다. → quote = 잉크 채움 + 흰 글자, inq = 흰 바탕 + 잉크 글자.
+   ══════════════════════════════════════════════════════════════════════ */
+:root[data-tone="yellow"]:not([data-mode="dark"]) .cta-strip .btn-quote{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#FFFFFF;
+}
+:root[data-tone="yellow"]:not([data-mode="dark"]) .cta-strip .btn-quote .b-ico{
+  color:var(--brand-bright);
+}
+:root[data-tone="yellow"]:not([data-mode="dark"]) .cta-strip .btn-inq{
+  background:var(--card);
+  border-color:var(--card);
+  color:var(--ink);
+}
 </style>
 </head>
 <body>
