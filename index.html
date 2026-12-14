@@ -548,6 +548,11 @@
 
       --shadow:4px 4px 0 rgba(0,0,0,.55);
       --shadow-lg:6px 6px 0 rgba(0,0,0,.55);
+      /* v35 — 다크 모드 민트는 라벤더·옐로우 다크와 같은 둥근 모서리. 화이트 모드(4px/2px)는 그대로. */
+      --r-xl:20px;
+      --r-lg:16px;
+      --r-md:12px;
+      --r-sm:10px;
       --bar-bg:rgba(16,22,20,.95);
       --hl:rgba(79,224,190,.45);}
 
@@ -1046,7 +1051,7 @@
   a.dt-more-btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--brand-ink);background:var(--card);border:1px solid var(--line)}
   a.dt-more-btn .dt-more-i{font-style:normal}
   a.btn{text-decoration:none}
-  :root[data-tone="mint"] .dt-split{border-radius:2px}
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) .dt-split{border-radius:2px}
 
   /* ══════ v17b — 미니앱 링크 100개 한도 대책(공용) ══════ */
   .cp-row{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid var(--line);
@@ -1061,9 +1066,9 @@
     border:1px dashed var(--line);border-radius:10px;background:var(--card)}
   .cp-raw[hidden]{display:none}  .cp-url{display:block;font-family:inherit;font-size:10.5px;line-height:1.45;color:var(--ink);
     word-break:break-all;-webkit-user-select:text;user-select:text}
-  :root[data-tone="mint"] .cp-row,
-  :root[data-tone="mint"] .dt-copy-btn,
-  :root[data-tone="mint"] .cp-raw{border-radius:2px}
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) .cp-row,
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) .dt-copy-btn,
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) .cp-raw{border-radius:2px}
 
   /* ══════ v13 — 헤더 컬러 톤 전환 (라벤더 ↔ 민트 ↔ 옐로우) · v18 언어 전환 ══════ */
   .mast-sw{display:flex;flex-direction:column;align-items:flex-end;gap:5px;margin-top:9px}
@@ -1085,70 +1090,25 @@
   :root[data-mode="dark"] .tone-sw button[aria-pressed="true"] i{box-shadow:0 0 0 2px rgba(0,0,0,.35)}
   .lang-sw button{font-size:9.5px;letter-spacing:0;padding:4px 2px}
 
-  /* ── 2안 민트 — 2px 각진 프레임 · 0~4px 모서리 ── */
-  :root[data-tone="mint"] .arc-card,
-  :root[data-tone="mint"] .news-card,
-  :root[data-tone="mint"] .jump,
-  :root[data-tone="mint"] .why,
-  :root[data-tone="mint"] .lup,
-  :root[data-tone="mint"] .g-card,
-  :root[data-tone="mint"] .gd-card,
-  :root[data-tone="mint"] .gcx-card,
-  :root[data-tone="mint"] .bep-calc,
-  :root[data-tone="mint"] .news-note,
-  :root[data-tone="mint"] .cmp,
-  :root[data-tone="mint"] .arc-media,
-  :root[data-tone="mint"] .gd-media,
-  :root[data-tone="mint"] .cta-strip{border-width:2px;border-radius:2px}
-  :root[data-tone="mint"] .nav-strip a,
-  :root[data-tone="mint"] .tab,
-  :root[data-tone="mint"] .n-tab,
-  :root[data-tone="mint"] .ipc,
-  :root[data-tone="mint"] .chip,
-  :root[data-tone="mint"] .btn,
-  :root[data-tone="mint"] .fq-in,
-  :root[data-tone="mint"] .fs-sel,
-  :root[data-tone="mint"] .cp-btn,
-  :root[data-tone="mint"] .cp-close,
-  :root[data-tone="mint"] .cp-raw,
-  :root[data-tone="mint"] .cp-url,
-  :root[data-tone="mint"] .lup-btn,
-  :root[data-tone="mint"] .lup-tag,
-  :root[data-tone="mint"] .arc-btn,
-  :root[data-tone="mint"] .arc-tag,
-  :root[data-tone="mint"] .arc-date,
-  :root[data-tone="mint"] .kpi,
-  :root[data-tone="mint"] .nc-tag,
-  :root[data-tone="mint"] .nc-owned,
-  :root[data-tone="mint"] .nc-badge,
-  :root[data-tone="mint"] .chip0,
-  :root[data-tone="mint"] .chip1,
-  :root[data-tone="mint"] .dr-tags span,
-  :root[data-tone="mint"] .gcx-no,
-  :root[data-tone="mint"] .fh-reset,
-  :root[data-tone="mint"] .ae-btn,
-  :root[data-tone="mint"] .prompt-link,
-  :root[data-tone="mint"] .ph,
-  :root[data-tone="mint"] .tone-sw,
-  :root[data-tone="mint"] .lang-sw,
-  :root[data-tone="mint"] .tone-sw button,
-  :root[data-tone="mint"] .lang-sw button,
-  :root[data-tone="mint"] .sum-box,
-  :root[data-tone="mint"] .go-pill,
-  :root[data-tone="mint"] .src-go,
-  :root[data-tone="mint"] .dt-arts a,
-  :root[data-tone="mint"] .dt-more-btn{border-radius:2px}
-  :root[data-tone="mint"] .lup-mark,
-  :root[data-tone="mint"] .lup-media,
-  :root[data-tone="mint"] .lup-chips li,
-  :root[data-tone="mint"] .g-ico,
-  :root[data-tone="mint"] .gcx-ico,
-  :root[data-tone="mint"] .sheet-grip,
-  :root[data-tone="mint"] .bep-inputs input,
-  :root[data-tone="mint"] .bep-out,
-  :root[data-tone="mint"] .fig,
-  :root[data-tone="mint"] .sum-text{border-radius:2px}
-  :root[data-tone="mint"] .sheet{border-radius:4px 4px 0 0}
+  /* ── 2안 민트 — 2px 각진 프레임 · 0~4px 모서리 (화이트 모드) ──
+     v35 — 프레임 두께(2px)는 두 모드 공통, 모서리만 화이트 모드 전용.
+     다크 모드 민트는 라벤더·옐로우 다크와 같이 --r-* 20/16/12/10 · 알약(999px)을 그대로 쓴다. */
+  :root[data-tone="mint"] :is(.arc-card,.news-card,.jump,.why,.lup,.g-card,.gd-card,.gcx-card,
+    .bep-calc,.news-note,.cmp,.arc-media,.gd-media,.cta-strip){border-width:2px}
+
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) :is(.arc-card,.news-card,.jump,.why,.lup,
+    .g-card,.gd-card,.gcx-card,.bep-calc,.news-note,.cmp,.arc-media,.gd-media,.cta-strip){border-radius:2px}
+
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) :is(.nav-strip a,.tab,.n-tab,.ipc,.chip,.btn,
+    .fq-in,.fs-sel,.cp-btn,.cp-close,.cp-raw,.cp-url,.lup-btn,.lup-tag,.arc-btn,.arc-tag,.arc-date,
+    .kpi,.nc-tag,.nc-owned,.nc-badge,.chip0,.chip1,.dr-tags span,.gcx-no,.fh-reset,.ae-btn,
+    .prompt-link,.ph,.tone-sw,.lang-sw,.tone-sw button,.lang-sw button,.sum-box,.go-pill,.src-go,
+    .dt-arts a,.dt-more-btn){border-radius:2px}
+
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) :is(.lup-mark,.lup-media,.lup-chips li,.g-ico,
+    .gcx-ico,.sheet-grip,.bep-inputs input,.bep-out,.fig,.sum-text){border-radius:2px}
+
+  :root[data-tone="mint"]:where(:not([data-mode="dark"])) .sheet{border-radius:4px 4px 0 0}
 
   /* ══════ v19 — 02 뉴스 앞면 요약 카드 (아카이브형) ══════ */
   .news-card{padding:13px 13px 12px}
