@@ -263,8 +263,10 @@
   .nav-strip a:hover{border-color:var(--brand);background:var(--brand-soft)}
   .nav-strip a b{font-family:var(--num);font-weight:400;font-size:12.5px;color:var(--brand)}
 
-  /* ── hero: 화면 낭독용 h1 자리 (v51 — 01~04 요약 박스·하단 문구 삭제, 여백 0) ── */
-  .hero{padding-top:0;padding-bottom:0}
+  /* ── hero: quick-jump index band (문구 없이 3개 카드가 바로 이어짐) ── */
+  .hero{padding-top:16px;padding-bottom:6px}
+  /* v51 — 첫 페이지는 요약 박스를 지워 히어로에 보이는 내용이 없다(화면 낭독용 h1만). 여백 0으로 칩 바 아래에 배너가 바로 이어진다. */
+  .hero-flat{padding-top:0;padding-bottom:0}
 
   /* ── section frame ── */
   .sec{padding-top:34px}
@@ -2200,7 +2202,7 @@
   </nav>
 </header>
 
-<section class="hero wrap">
+<section class="hero hero-flat wrap">
   <h1 class="sr">COLLAB × GOODS · 캐릭터 콜라보 B2B — 국내외 콜라보 아카이브 · 굿즈·팝업 뉴스 · 보유 IP 라인업 · 실무 데이터</h1>
 </section>
 
