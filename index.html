@@ -2190,6 +2190,57 @@
   @media (min-width:640px){
     .sheet-head{padding:20px 22px 14px}
   }
+
+  /* ── v58 — `전체 캐릭터 ▾` 접기·펴기 토글 + 카드 상세 버튼 오른쪽 정렬 (IMG_0773 · IMG_0774) ──── */
+
+  /* 캐릭터 칩 목록 — 토글 뒤에 접어 둔다. .ipc-list{display:contents} 라서
+     아카이브(.tabs-ip flex)는 그대로 흐르고, 뉴스 서랍(.nf-ipgrid grid·3열)도 칩이
+     부모 그리드의 항목으로 남는다(레이아웃 변화 없음). */
+  .ipc-list{display:contents}
+  .ipc-list[hidden]{display:none}
+
+  .ipc-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    padding:6px 12px 6px 13px;font-family:inherit;font-size:11.5px;font-weight:800;
+    letter-spacing:-.01em;line-height:1.2;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,border-color .15s,color .15s}
+  .ipc-toggle:hover{border-color:var(--brand)}
+  .ipc-toggle .ipc-tg-n{flex:0 0 auto;font-style:normal;font-family:var(--num);font-size:10px;
+    letter-spacing:.02em;color:var(--sub)}
+  .ipc-toggle .ipc-tg-c{flex:0 0 auto;width:6px;height:6px;margin-top:-4px;font-style:normal;
+    border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;
+    transform:rotate(45deg);transition:transform .18s ease,margin .18s ease}
+  .ipc-toggle[aria-expanded="true"]{border-color:var(--brand)}
+  .ipc-toggle[aria-expanded="true"] .ipc-tg-c{margin-top:2px;transform:rotate(-135deg)}
+  /* 접힌 채로도 어떤 캐릭터가 걸려 있는지 보이도록 — 선택된 칩과 같은 브랜드 톤 */
+  .ipc-toggle.is-on{background:var(--brand-fill);border-color:var(--brand-fill);color:var(--on-brand)}
+  .ipc-toggle.is-on .ipc-tg-n{color:var(--on-brand);opacity:.75}
+  .nf-ipgrid .ipc-toggle{grid-column:1/-1;justify-content:center;padding:7px 10px;font-size:11px}
+  @media (min-width:720px){
+    .ipc-toggle{font-size:12px;padding:7px 13px}
+  }
+
+  /* 카드 하단 `상세 리포트 & 기사 →` — 출처 줄이 두 줄로 넘어가도 오른쪽 끝에 붙는다 */
+  .arc-btn{margin-left:auto}
+
+  /* 누르는 스위치를 상단 토글(라벤더·한국어)처럼 '스티커 팝'으로 통일 —
+     흰 바탕 + 1px 선 위에 2px 하드 섀도우를 얹고, 누르면 그림자만큼 들어가 붙는 느낌을 준다. */
+  :root:not([data-mode="dark"]) .nav-strip a,
+  :root:not([data-mode="dark"]) .tab,
+  :root:not([data-mode="dark"]) .n-tab,
+  :root:not([data-mode="dark"]) .s-tab,
+  :root:not([data-mode="dark"]) .c-tab,
+  :root:not([data-mode="dark"]) .ipc,
+  :root:not([data-mode="dark"]) .ipc-toggle,
+  :root:not([data-mode="dark"]) .nf-btn,
+  :root:not([data-mode="dark"]) .nc-btn{
+    box-shadow:var(--wb-shadow-sm);
+  }
+  :root:not([data-mode="dark"]) .ipc-toggle{border-radius:var(--wb-r-chip)}
+  :root:not([data-mode="dark"]) :is(.nav-strip a,.tab,.n-tab,.s-tab,.c-tab,.ipc,.ipc-toggle,.nf-btn,.nc-btn):active{
+    transform:translate(2px,2px);
+    box-shadow:none;
+  }
 </style>
 </head>
 <body>
@@ -2375,14 +2426,17 @@
       <div class="tabs" role="tablist" aria-label="콜라보 아카이브 지역 필터"><button type="button" class="tab" role="tab" aria-selected="true" data-nation="all" data-filter="all">전체 <span>22</span></button><button type="button" class="tab" role="tab" aria-selected="false" data-nation="kr" data-filter="kr">국내 <span>16</span></button><button type="button" class="tab" role="tab" aria-selected="false" data-nation="jp" data-filter="jp">일본·해외 <span>06</span></button></div>
     </div>
     <div class="tabs-ip" id="arcChips" role="group" aria-label="캐릭터 빠른 필터" data-open="0">
-        <button type="button" class="ipc is-all" data-char="all" aria-pressed="true">전체 캐릭터</button>
-        <button type="button" class="ipc is-owned" data-char="산리오" aria-pressed="false"><span class="ipc-n">산리오</span><i>09</i></button>
-        <button type="button" class="ipc is-owned" data-char="치이카와" aria-pressed="false"><span class="ipc-n">치이카와</span><i>05</i></button>
-        <button type="button" class="ipc is-owned" data-char="디즈니" aria-pressed="false"><span class="ipc-n">디즈니</span><i>02</i></button>
-        <button type="button" class="ipc is-owned" data-char="짱구" aria-pressed="false"><span class="ipc-n">짱구</span><i>02</i></button>
-        <button type="button" class="ipc is-owned" data-char="베티붑" aria-pressed="false"><span class="ipc-n">베티붑</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="포켓몬" aria-pressed="false"><span class="ipc-n">포켓몬</span><i>03</i></button>
-        <button type="button" class="ipc" data-char="망그러진 곰" aria-pressed="false"><span class="ipc-n">망그러진 곰</span><i>01</i></button>
+        <button type="button" class="ipc-toggle" aria-expanded="false" aria-controls="arcChipList"><span class="ipc-n ipc-tg-t">전체 캐릭터</span><i class="ipc-tg-n"></i><i class="ipc-tg-c" aria-hidden="true"></i></button>
+      <div class="ipc-list" id="arcChipList" hidden>
+        <button type="button" class="ipc is-all" data-char="all" data-name="전체 캐릭터" aria-pressed="true"><span class="ipc-n">전체 캐릭터</span></button>
+        <button type="button" class="ipc is-owned" data-char="산리오" data-name="산리오" aria-pressed="false"><span class="ipc-n">산리오</span><i>09</i></button>
+        <button type="button" class="ipc is-owned" data-char="치이카와" data-name="치이카와" aria-pressed="false"><span class="ipc-n">치이카와</span><i>05</i></button>
+        <button type="button" class="ipc is-owned" data-char="디즈니" data-name="디즈니" aria-pressed="false"><span class="ipc-n">디즈니</span><i>02</i></button>
+        <button type="button" class="ipc is-owned" data-char="짱구" data-name="짱구" aria-pressed="false"><span class="ipc-n">짱구</span><i>02</i></button>
+        <button type="button" class="ipc is-owned" data-char="베티붑" data-name="베티붑" aria-pressed="false"><span class="ipc-n">베티붑</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="포켓몬" data-name="포켓몬" aria-pressed="false"><span class="ipc-n">포켓몬</span><i>03</i></button>
+        <button type="button" class="ipc" data-char="망그러진 곰" data-name="망그러진 곰" aria-pressed="false"><span class="ipc-n">망그러진 곰</span><i>01</i></button>
+      </div>
     </div>
     <p class="find-hit"><span class="fh-t" id="arcHit">전체 <b>22</b>건</span><button type="button" class="fh-reset" id="arcReset" hidden>초기화 ↺</button></p>
   </div>
@@ -2865,82 +2919,85 @@
     </div>
         <div class="frow" role="group" aria-label="캐릭터 빠른 필터">
           <span class="frow-k">캐릭터<span class="nf-kc" id="newsFcc"></span></span>
-          <div class="nf-ipgrid" id="newsChips"><button type="button" class="ipc is-all" data-char="all" aria-pressed="true">전체 캐릭터</button>
-        <button type="button" class="ipc is-owned" data-char="치이카와" aria-pressed="false"><span class="ipc-n">치이카와</span><i>25</i></button>
-        <button type="button" class="ipc is-owned" data-char="산리오" aria-pressed="false"><span class="ipc-n">산리오</span><i>14</i></button>
-        <button type="button" class="ipc is-owned" data-char="디즈니" aria-pressed="false"><span class="ipc-n">디즈니</span><i>11</i></button>
-        <button type="button" class="ipc is-owned" data-char="톰과 제리" aria-pressed="false"><span class="ipc-n">톰과 제리</span><i>08</i></button>
-        <button type="button" class="ipc is-owned" data-char="짱구" aria-pressed="false"><span class="ipc-n">짱구</span><i>05</i></button>
-        <button type="button" class="ipc is-owned" data-char="도라에몽" aria-pressed="false"><span class="ipc-n">도라에몽</span><i>02</i></button>
-        <button type="button" class="ipc is-owned" data-char="베티붑" aria-pressed="false"><span class="ipc-n">베티붑</span><i>01</i></button>
-        <button type="button" class="ipc is-owned" data-char="위 베어 베어스" aria-pressed="false"><span class="ipc-n">위 베어 베어스</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="스누피" aria-pressed="false"><span class="ipc-n">스누피</span><i>05</i></button>
-        <button type="button" class="ipc" data-char="포켓몬" aria-pressed="false"><span class="ipc-n">포켓몬</span><i>04</i></button>
-        <button type="button" class="ipc" data-char="해리포터" aria-pressed="false"><span class="ipc-n">해리포터</span><i>03</i></button>
-        <button type="button" class="ipc" data-char="나루토" aria-pressed="false"><span class="ipc-n">나루토</span><i>02</i></button>
-        <button type="button" class="ipc" data-char="카카오프렌즈" aria-pressed="false"><span class="ipc-n">카카오프렌즈</span><i>02</i></button>
-        <button type="button" class="ipc" data-char="파워퍼프걸" aria-pressed="false"><span class="ipc-n">파워퍼프걸</span><i>02</i></button>
-        <button type="button" class="ipc" data-char="BT21" aria-pressed="false"><span class="ipc-n">BT21</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="MINITEEN" aria-pressed="false"><span class="ipc-n">MINITEEN</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="NICI" aria-pressed="false"><span class="ipc-n">NICI</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="P1KIDS" aria-pressed="false"><span class="ipc-n">P1KIDS</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="POP MART" aria-pressed="false"><span class="ipc-n">POP MART</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="SKZOO" aria-pressed="false"><span class="ipc-n">SKZOO</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="TinyTAN" aria-pressed="false"><span class="ipc-n">TinyTAN</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="tokidoki" aria-pressed="false"><span class="ipc-n">tokidoki</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="가나디" aria-pressed="false"><span class="ipc-n">가나디</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="가스파드와 리사" aria-pressed="false"><span class="ipc-n">가스파드와 리사</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="고지라" aria-pressed="false"><span class="ipc-n">고지라</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="고질라" aria-pressed="false"><span class="ipc-n">고질라</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="곰돌찡·토끼찡" aria-pressed="false"><span class="ipc-n">곰돌찡·토끼찡</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="김퇴사" aria-pressed="false"><span class="ipc-n">김퇴사</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="나루미야" aria-pressed="false"><span class="ipc-n">나루미야</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="나메코" aria-pressed="false"><span class="ipc-n">나메코</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="농담곰" aria-pressed="false"><span class="ipc-n">농담곰</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="데못죽" aria-pressed="false"><span class="ipc-n">데못죽</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="데이트 어 라이브" aria-pressed="false"><span class="ipc-n">데이트 어 라이브</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="도쿄 리벤저스" aria-pressed="false"><span class="ipc-n">도쿄 리벤저스</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="디그레이맨" aria-pressed="false"><span class="ipc-n">디그레이맨</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="라부부" aria-pressed="false"><span class="ipc-n">라부부</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="리틀트윈스타즈" aria-pressed="false"><span class="ipc-n">리틀트윈스타즈</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="마루는 강쥐" aria-pressed="false"><span class="ipc-n">마루는 강쥐</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="망그러진 곰" aria-pressed="false"><span class="ipc-n">망그러진 곰</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="메탈카드봇" aria-pressed="false"><span class="ipc-n">메탈카드봇</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="명수는 12살" aria-pressed="false"><span class="ipc-n">명수는 12살</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="명탐정 코난" aria-pressed="false"><span class="ipc-n">명탐정 코난</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="몬뭉치엑스" aria-pressed="false"><span class="ipc-n">몬뭉치엑스</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="몬치치" aria-pressed="false"><span class="ipc-n">몬치치</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="무민" aria-pressed="false"><span class="ipc-n">무민</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="미니브" aria-pressed="false"><span class="ipc-n">미니브</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="미니언즈" aria-pressed="false"><span class="ipc-n">미니언즈</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="미니특공대" aria-pressed="false"><span class="ipc-n">미니특공대</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="믹스피" aria-pressed="false"><span class="ipc-n">믹스피</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="반지의 제왕" aria-pressed="false"><span class="ipc-n">반지의 제왕</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="산엑스" aria-pressed="false"><span class="ipc-n">산엑스</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="소심한 호랭이 코코" aria-pressed="false"><span class="ipc-n">소심한 호랭이 코코</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="슈타인즈 게이트" aria-pressed="false"><span class="ipc-n">슈타인즈 게이트</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="스파이×패밀리" aria-pressed="false"><span class="ipc-n">스파이×패밀리</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="슬램덩크" aria-pressed="false"><span class="ipc-n">슬램덩크</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="아이엠스타" aria-pressed="false"><span class="ipc-n">아이엠스타</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="어린 왕자" aria-pressed="false"><span class="ipc-n">어린 왕자</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="에스터바니" aria-pressed="false"><span class="ipc-n">에스터바니</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="월레스와 그로밋" aria-pressed="false"><span class="ipc-n">월레스와 그로밋</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="위시캣" aria-pressed="false"><span class="ipc-n">위시캣</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="유미의 세포들" aria-pressed="false"><span class="ipc-n">유미의 세포들</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="일본삼국" aria-pressed="false"><span class="ipc-n">일본삼국</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="최고심" aria-pressed="false"><span class="ipc-n">최고심</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="카드캡터 체리" aria-pressed="false"><span class="ipc-n">카드캡터 체리</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="캐치! 티니핑" aria-pressed="false"><span class="ipc-n">캐치! 티니핑</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="코지코지" aria-pressed="false"><span class="ipc-n">코지코지</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="쿠키런" aria-pressed="false"><span class="ipc-n">쿠키런</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="쿠테만테" aria-pressed="false"><span class="ipc-n">쿠테만테</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="킹덤하츠" aria-pressed="false"><span class="ipc-n">킹덤하츠</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="패트와 매트" aria-pressed="false"><span class="ipc-n">패트와 매트</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="폼폼푸린" aria-pressed="false"><span class="ipc-n">폼폼푸린</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="프리큐어" aria-pressed="false"><span class="ipc-n">프리큐어</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="하츠네 미쿠" aria-pressed="false"><span class="ipc-n">하츠네 미쿠</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="헬로카봇" aria-pressed="false"><span class="ipc-n">헬로카봇</span><i>01</i></button>
-        <button type="button" class="ipc" data-char="헬로키티" aria-pressed="false"><span class="ipc-n">헬로키티</span><i>01</i></button></div>
+          <div class="nf-ipgrid" id="newsChips"><button type="button" class="ipc-toggle" aria-expanded="false" aria-controls="newsChipList"><span class="ipc-n ipc-tg-t">전체 캐릭터</span><i class="ipc-tg-n"></i><i class="ipc-tg-c" aria-hidden="true"></i></button>
+      <div class="ipc-list" id="newsChipList" hidden>
+        <button type="button" class="ipc is-all" data-char="all" data-name="전체 캐릭터" aria-pressed="true"><span class="ipc-n">전체 캐릭터</span></button>
+        <button type="button" class="ipc is-owned" data-char="치이카와" data-name="치이카와" aria-pressed="false"><span class="ipc-n">치이카와</span><i>25</i></button>
+        <button type="button" class="ipc is-owned" data-char="산리오" data-name="산리오" aria-pressed="false"><span class="ipc-n">산리오</span><i>14</i></button>
+        <button type="button" class="ipc is-owned" data-char="디즈니" data-name="디즈니" aria-pressed="false"><span class="ipc-n">디즈니</span><i>11</i></button>
+        <button type="button" class="ipc is-owned" data-char="톰과 제리" data-name="톰과 제리" aria-pressed="false"><span class="ipc-n">톰과 제리</span><i>08</i></button>
+        <button type="button" class="ipc is-owned" data-char="짱구" data-name="짱구" aria-pressed="false"><span class="ipc-n">짱구</span><i>05</i></button>
+        <button type="button" class="ipc is-owned" data-char="도라에몽" data-name="도라에몽" aria-pressed="false"><span class="ipc-n">도라에몽</span><i>02</i></button>
+        <button type="button" class="ipc is-owned" data-char="베티붑" data-name="베티붑" aria-pressed="false"><span class="ipc-n">베티붑</span><i>01</i></button>
+        <button type="button" class="ipc is-owned" data-char="위 베어 베어스" data-name="위 베어 베어스" aria-pressed="false"><span class="ipc-n">위 베어 베어스</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="스누피" data-name="스누피" aria-pressed="false"><span class="ipc-n">스누피</span><i>05</i></button>
+        <button type="button" class="ipc" data-char="포켓몬" data-name="포켓몬" aria-pressed="false"><span class="ipc-n">포켓몬</span><i>04</i></button>
+        <button type="button" class="ipc" data-char="해리포터" data-name="해리포터" aria-pressed="false"><span class="ipc-n">해리포터</span><i>03</i></button>
+        <button type="button" class="ipc" data-char="나루토" data-name="나루토" aria-pressed="false"><span class="ipc-n">나루토</span><i>02</i></button>
+        <button type="button" class="ipc" data-char="카카오프렌즈" data-name="카카오프렌즈" aria-pressed="false"><span class="ipc-n">카카오프렌즈</span><i>02</i></button>
+        <button type="button" class="ipc" data-char="파워퍼프걸" data-name="파워퍼프걸" aria-pressed="false"><span class="ipc-n">파워퍼프걸</span><i>02</i></button>
+        <button type="button" class="ipc" data-char="BT21" data-name="BT21" aria-pressed="false"><span class="ipc-n">BT21</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="MINITEEN" data-name="MINITEEN" aria-pressed="false"><span class="ipc-n">MINITEEN</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="NICI" data-name="NICI" aria-pressed="false"><span class="ipc-n">NICI</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="P1KIDS" data-name="P1KIDS" aria-pressed="false"><span class="ipc-n">P1KIDS</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="POP MART" data-name="POP MART" aria-pressed="false"><span class="ipc-n">POP MART</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="SKZOO" data-name="SKZOO" aria-pressed="false"><span class="ipc-n">SKZOO</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="TinyTAN" data-name="TinyTAN" aria-pressed="false"><span class="ipc-n">TinyTAN</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="tokidoki" data-name="tokidoki" aria-pressed="false"><span class="ipc-n">tokidoki</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="가나디" data-name="가나디" aria-pressed="false"><span class="ipc-n">가나디</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="가스파드와 리사" data-name="가스파드와 리사" aria-pressed="false"><span class="ipc-n">가스파드와 리사</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="고지라" data-name="고지라" aria-pressed="false"><span class="ipc-n">고지라</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="고질라" data-name="고질라" aria-pressed="false"><span class="ipc-n">고질라</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="곰돌찡·토끼찡" data-name="곰돌찡·토끼찡" aria-pressed="false"><span class="ipc-n">곰돌찡·토끼찡</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="김퇴사" data-name="김퇴사" aria-pressed="false"><span class="ipc-n">김퇴사</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="나루미야" data-name="나루미야" aria-pressed="false"><span class="ipc-n">나루미야</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="나메코" data-name="나메코" aria-pressed="false"><span class="ipc-n">나메코</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="농담곰" data-name="농담곰" aria-pressed="false"><span class="ipc-n">농담곰</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="데못죽" data-name="데못죽" aria-pressed="false"><span class="ipc-n">데못죽</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="데이트 어 라이브" data-name="데이트 어 라이브" aria-pressed="false"><span class="ipc-n">데이트 어 라이브</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="도쿄 리벤저스" data-name="도쿄 리벤저스" aria-pressed="false"><span class="ipc-n">도쿄 리벤저스</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="디그레이맨" data-name="디그레이맨" aria-pressed="false"><span class="ipc-n">디그레이맨</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="라부부" data-name="라부부" aria-pressed="false"><span class="ipc-n">라부부</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="리틀트윈스타즈" data-name="리틀트윈스타즈" aria-pressed="false"><span class="ipc-n">리틀트윈스타즈</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="마루는 강쥐" data-name="마루는 강쥐" aria-pressed="false"><span class="ipc-n">마루는 강쥐</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="망그러진 곰" data-name="망그러진 곰" aria-pressed="false"><span class="ipc-n">망그러진 곰</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="메탈카드봇" data-name="메탈카드봇" aria-pressed="false"><span class="ipc-n">메탈카드봇</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="명수는 12살" data-name="명수는 12살" aria-pressed="false"><span class="ipc-n">명수는 12살</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="명탐정 코난" data-name="명탐정 코난" aria-pressed="false"><span class="ipc-n">명탐정 코난</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="몬뭉치엑스" data-name="몬뭉치엑스" aria-pressed="false"><span class="ipc-n">몬뭉치엑스</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="몬치치" data-name="몬치치" aria-pressed="false"><span class="ipc-n">몬치치</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="무민" data-name="무민" aria-pressed="false"><span class="ipc-n">무민</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="미니브" data-name="미니브" aria-pressed="false"><span class="ipc-n">미니브</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="미니언즈" data-name="미니언즈" aria-pressed="false"><span class="ipc-n">미니언즈</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="미니특공대" data-name="미니특공대" aria-pressed="false"><span class="ipc-n">미니특공대</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="믹스피" data-name="믹스피" aria-pressed="false"><span class="ipc-n">믹스피</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="반지의 제왕" data-name="반지의 제왕" aria-pressed="false"><span class="ipc-n">반지의 제왕</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="산엑스" data-name="산엑스" aria-pressed="false"><span class="ipc-n">산엑스</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="소심한 호랭이 코코" data-name="소심한 호랭이 코코" aria-pressed="false"><span class="ipc-n">소심한 호랭이 코코</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="슈타인즈 게이트" data-name="슈타인즈 게이트" aria-pressed="false"><span class="ipc-n">슈타인즈 게이트</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="스파이×패밀리" data-name="스파이×패밀리" aria-pressed="false"><span class="ipc-n">스파이×패밀리</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="슬램덩크" data-name="슬램덩크" aria-pressed="false"><span class="ipc-n">슬램덩크</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="아이엠스타" data-name="아이엠스타" aria-pressed="false"><span class="ipc-n">아이엠스타</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="어린 왕자" data-name="어린 왕자" aria-pressed="false"><span class="ipc-n">어린 왕자</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="에스터바니" data-name="에스터바니" aria-pressed="false"><span class="ipc-n">에스터바니</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="월레스와 그로밋" data-name="월레스와 그로밋" aria-pressed="false"><span class="ipc-n">월레스와 그로밋</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="위시캣" data-name="위시캣" aria-pressed="false"><span class="ipc-n">위시캣</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="유미의 세포들" data-name="유미의 세포들" aria-pressed="false"><span class="ipc-n">유미의 세포들</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="일본삼국" data-name="일본삼국" aria-pressed="false"><span class="ipc-n">일본삼국</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="최고심" data-name="최고심" aria-pressed="false"><span class="ipc-n">최고심</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="카드캡터 체리" data-name="카드캡터 체리" aria-pressed="false"><span class="ipc-n">카드캡터 체리</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="캐치! 티니핑" data-name="캐치! 티니핑" aria-pressed="false"><span class="ipc-n">캐치! 티니핑</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="코지코지" data-name="코지코지" aria-pressed="false"><span class="ipc-n">코지코지</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="쿠키런" data-name="쿠키런" aria-pressed="false"><span class="ipc-n">쿠키런</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="쿠테만테" data-name="쿠테만테" aria-pressed="false"><span class="ipc-n">쿠테만테</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="킹덤하츠" data-name="킹덤하츠" aria-pressed="false"><span class="ipc-n">킹덤하츠</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="패트와 매트" data-name="패트와 매트" aria-pressed="false"><span class="ipc-n">패트와 매트</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="폼폼푸린" data-name="폼폼푸린" aria-pressed="false"><span class="ipc-n">폼폼푸린</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="프리큐어" data-name="프리큐어" aria-pressed="false"><span class="ipc-n">프리큐어</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="하츠네 미쿠" data-name="하츠네 미쿠" aria-pressed="false"><span class="ipc-n">하츠네 미쿠</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="헬로카봇" data-name="헬로카봇" aria-pressed="false"><span class="ipc-n">헬로카봇</span><i>01</i></button>
+        <button type="button" class="ipc" data-char="헬로키티" data-name="헬로키티" aria-pressed="false"><span class="ipc-n">헬로키티</span><i>01</i></button>
+      </div></div>
         </div>
       </div>
       <div class="nf-foot"><button type="button" class="nf-apply" id="newsFapply"><span class="nf-apply-t" id="newsFapplyT"></span></button></div>
@@ -8388,7 +8445,9 @@ window.__I18N_DICT = {"캐릭터 콜라보 & 굿즈 턴키 매거진":["Characte
     var statusTabs = cfg.status ? $$(cfg.status, root) : [];
     var catTabs = cfg.cat ? $$(cfg.cat, root) : [];
     var chipWrap = cfg.chipWrap ? document.getElementById(cfg.chipWrap) : null;
-    var moreBtn = chipWrap ? chipWrap.querySelector(".ipc-more") : null;
+    var chipToggle = chipWrap ? chipWrap.querySelector(".ipc-toggle") : null;
+    var chipList = chipWrap ? chipWrap.querySelector(".ipc-list") : null;
+    var chipAllBtn = chipWrap ? chipWrap.querySelector('.ipc[data-char="all"]') : null;
     var chipOpen = false;
     var st = { nat:"all", ch:"all", status:"all", cat:"all" };
 
@@ -8409,22 +8468,32 @@ window.__I18N_DICT = {"캐릭터 콜라보 & 굿즈 턴키 매거진":["Characte
     function filtered(){ return !!(input.value.trim() || st.nat !== "all" || st.ch !== "all"
                                 || st.status !== "all" || st.cat !== "all"); }
 
-    /* 캐릭터 칩 더 보기 / 접기 — 접힌 칩이 선택돼 있으면 펼친 채로 둘다(선택한 칩이 사라지면 안 되므로) */
+    /* v58 — 캐릭터 칩은 `전체 캐릭터 ▾` 토글 하나로 접고 편다(기본 접힘, IMG_0773).
+       토글 라벨은 지금 고른 캐릭터를 그대로 보여 준다 — 접어 둬도 어떤 필터가 걸렸는지 보이게. */
     function chipState(){
-      var foldedActive = false;
-      chips.forEach(function(c){
-        if(c.getAttribute("data-char") === st.ch && c.hasAttribute("data-fold")) foldedActive = true;
-      });
-      if(chipWrap) chipWrap.setAttribute("data-open", (chipOpen || foldedActive) ? "1" : "0");
-      if(moreBtn){
-        moreBtn.hidden = foldedActive;
-        moreBtn.setAttribute("aria-expanded", chipOpen ? "true" : "false");
-        var lb = moreBtn.querySelector(".mo-t");
-        if(lb) lb.textContent = CG.t(chipOpen ? "접기" : "더 보기");
+      if(!chipWrap) return;
+      chipWrap.setAttribute("data-open", chipOpen ? "1" : "0");
+      if(chipList) chipList.hidden = !chipOpen;
+      if(!chipToggle) return;
+      chipToggle.setAttribute("aria-expanded", chipOpen ? "true" : "false");
+      var cur = null;
+      if(st.ch !== "all"){
+        chips.forEach(function(c){ if(c.getAttribute("data-char") === st.ch) cur = c; });
+      }
+      chipToggle.classList.toggle("is-on", !!cur);
+      var tEl = chipToggle.querySelector(".ipc-tg-t"), nEl = chipToggle.querySelector(".ipc-tg-n");
+      if(tEl){
+        var nm = cur ? cur.getAttribute("data-name")
+                     : (chipAllBtn ? chipAllBtn.getAttribute("data-name") : "전체 캐릭터");
+        if(tEl.textContent !== nm) tEl.textContent = nm;
+      }
+      if(nEl){
+        var cn = cur ? cur.querySelector("i") : null;
+        nEl.textContent = cn ? cn.textContent : "";
       }
     }
-    if(moreBtn){
-      moreBtn.addEventListener("click", function(){ chipOpen = !chipOpen; render(); });
+    if(chipToggle){
+      chipToggle.addEventListener("click", function(){ chipOpen = !chipOpen; chipState(); });
     }
 
     /* ── v38 — [필터 ▾] 서랍 (뉴스) ─────────────────────────────
