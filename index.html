@@ -2182,6 +2182,14 @@
     .home-fab{right:22px; bottom:calc(86px + env(safe-area-inset-bottom)); padding:10px 16px; font-size:13px}
   }
   @media print{ .home-fab{display:none} }
+
+  /* ── v57 — 시트 닫기(✕) 버튼을 헤더 아래줄(우하단)로 내림 (IMG_0770) ──────────────
+     상단 모서리에 바짝 붙어 잘려 보이던 ✕ 를 제목 아랫줄 높이에 맞춰 우하단에 둔다. */
+  .sheet-head{align-items:flex-end;padding:17px 18px 12px}
+  .sheet-close{align-self:flex-end}
+  @media (min-width:640px){
+    .sheet-head{padding:20px 22px 14px}
+  }
 </style>
 </head>
 <body>
