@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rocketsalad73.github.io/collab-goods/sitemap.xml
