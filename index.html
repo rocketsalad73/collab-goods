@@ -1705,7 +1705,9 @@
   #news .find-s{flex:0 0 auto;width:100px}
   #news .fs-sel{width:100%;max-width:none;font-size:11.5px;padding:0 24px 0 10px}
   #news .find-s::after{right:10px;width:5px;height:5px;margin-top:-3px;border-right-width:1.6px;border-bottom-width:1.6px}
-  #news .tabs{gap:6px;padding:2px 0 5px}
+  /* v65 — 상단 5칸 요약 박스의 '오늘 개막'을 다섯 번째 탭으로 합쳐, 390px에서도 가로 스크롤 대신
+     자연스럽게 다음 줄로 접힌다(IMG_0815). */
+  #news .tabs{gap:6px;padding:2px 0 5px;flex-wrap:wrap;overflow-x:visible;row-gap:6px;align-items:center}
   #news .n-tab{padding:8px 11px;font-size:12px;gap:6px}
   #news .n-tab span{font-size:10.5px}
   #news .find-hit{margin:0 2px 9px}
@@ -3212,14 +3214,6 @@
   </div>
   <p class="sec-intro">지금 열렸거나 곧 문을 여는 <b>오프라인 팝업·굿즈 현장</b> 138건입니다. 01 아카이브가 지난 성공 사례라면, 여기는 이번 주에 실제로 가서 보고 살 수 있는 곳입니다. 앞면에는 사진·상태·장소·기간·핵심 굿즈만 두고, 카드를 누르면 <b>상세 리포트</b>(① 운영·방문 실무 &amp; 교통 ② 대표 굿즈·가격·특전 ③ 현장 체험 &amp; B2B 포인트 ④ 검증된 기사·공식 안내)가 열립니다. 보유 IP로 걸린 <b>56건</b>에는 <b class="ip-mark">보유 IP</b> 배지를 달았습니다 — 아래 <b>보유 IP</b> 버튼으로 한 번에 모아 볼 수 있습니다.</p>
 
-  <div class="news-deck">
-    <div class="nstat is-brand"><b>138건</b><span>확인한 현장</span></div>
-    <div class="nstat is-owned"><b>56</b><span>보유 IP 카드</span></div>
-    <div class="nstat"><b>70</b><span>국내 팝업·캠페인</span></div>
-    <div class="nstat"><b>68</b><span>일본·해외</span></div>
-    <div class="nstat is-accent"><b>7</b><span>오늘 개막</span></div>
-  </div>
-
   
   <div class="find">
     <div class="find-top">
@@ -3236,7 +3230,7 @@
       <p class="find-tip">예: 치이카와 · 디즈니 · 더현대 · 용산</p>
     </div>
     <div class="tabs-wrap">
-      <div class="tabs" role="tablist" aria-label="굿즈·팝업 뉴스 지역 필터"><button type="button" class="n-tab" role="tab" aria-selected="true" data-nation="all" data-nfilter="all">전체 <span>138</span></button><button type="button" class="n-tab is-owned" role="tab" aria-selected="false" data-nation="owned" data-nfilter="owned">보유 IP <span>56</span></button><button type="button" class="n-tab" role="tab" aria-selected="false" data-nation="kr" data-nfilter="kr">국내 <span>70</span></button><button type="button" class="n-tab" role="tab" aria-selected="false" data-nation="jp" data-nfilter="jp">일본·해외 <span>68</span></button></div>
+      <div class="tabs" role="tablist" aria-label="굿즈·팝업 뉴스 지역 필터"><button type="button" class="n-tab" role="tab" aria-selected="true" data-nation="all" data-nfilter="all">전체 <span>138</span></button><button type="button" class="n-tab is-owned" role="tab" aria-selected="false" data-nation="owned" data-nfilter="owned">보유 IP <span>56</span></button><button type="button" class="n-tab" role="tab" aria-selected="false" data-nation="kr" data-nfilter="kr">국내 <span>70</span></button><button type="button" class="n-tab" role="tab" aria-selected="false" data-nation="jp" data-nfilter="jp">일본·해외 <span>68</span></button><button type="button" class="n-tab is-today" role="tab" aria-selected="false" data-nation="today" data-nfilter="today" data-nopad="1">오늘 개막 <span>7</span></button></div>
     </div>
     <p class="find-hit"><span class="fh-t" id="newsHit">전체 <b>138</b>건</span><button type="button" class="fh-reset" id="newsReset" hidden>초기화 ↺</button></p>
     <button type="button" class="nf-scrim" id="newsFscrim" hidden aria-label="닫기" tabindex="-1"></button>
@@ -3477,7 +3471,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="kr"
+    <article class="news-card" data-nregion="kr" data-today="1"
       data-start="2026-12-19" data-end="2026-12-25" data-upd="12.19" data-status="live" data-cat="popup" data-chars="루미·뚱이" data-s="루미뚱이 성수 팝업 '메리 머드 크리스마스', 19일 개막 — 7일 한정 성수  순천시 대표 캐릭터 루미·뚱이가 서울 성수동 연무장길 106에서 12월 19일부터 25일까지 '메리 머드 크리스마스' 팝업을 연다. 순천의 겨울 정원과 머드 초콜릿 공장을 모티프로 겨울 정원 포토존, 머드 초콜릿 팩토리, 미디어 연출의 메리 머드 트리, 굿즈존을 꾸민다. 탁상달력, 미니 가방 키링, 키캡, 시즌 양말, 루미 담요, 초콜릿, 손거울, 틴케이스, 트레이 등 크리스마스 에디션 굿즈와 몰랑이 등 협업 IP·지역 작가 굿즈를 판매한다. 장소 서울 성동구 연무장길 106 기간 2026.12.19(토)–12.25(금) · 11:00–20:00 입장 현장 입장 (별도 예약 안내 없음) 굿즈·이벤트 탁상달력·미니 가방 키링·루미뚱이 키캡·시즌 양말 패키지·루미 담요·루미 클리너·초콜릿·손거울·틴케이스·트레이, 몰랑이 등 협업 굿즈(가격 미공개) · 스탬프 랠리 3체험 완료 시 행운 복권 · 굿즈 구매 시 캡슐 뽑기 기회 성수 연무장길 106 크리스마스 에디션 굿즈·체험 순천시 캐릭터 루미·뚱이의 성수 크리스마스 팝업. 12/19–25 7일 한정. 서울 성동구 연무장길 106 2호선 3번 출구 도보 약 10분 — 연무장길 106 성수역 눈 내린 순천의 겨울 정원 뚱이의 초콜릿 공장 콘셉트 체험 공간 미디어 연출의 대형 크리스마스 트리 2026-12-19 2026-12-25 오늘 개막 Lumi &amp; Ttungi Seongsu pop-up 'Merry Mud Christmas' opens Dec 19 — 7 days only ルミ・トゥンイ聖水ポップアップ「メリー マッド クリスマス」、19日開幕 — 7日間限定 Suncheon's mascots Lumi and Ttungi hold the 'Merry Mud Christmas' pop-up at 106 Yeonmujang-gil, Seongsu-dong, Seoul, from December 19 to 25. Taking Suncheon's winter garden and mud chocolate factory as motifs, it sets up a Winter Garden photo zone, Mud Chocolate Factory, media-driven Merry Mud Tree and goods zone. It sells Christmas edition goods such as desk calendars, mini bag keyrings, keycaps, seasonal socks, Lumi blanket, chocolate, hand mirrors, tin cases and trays, plus collab IP goods including Molang and local artist items. 順天市の代表キャラクター ルミ・トゥンイがソウル城東区ヨンムジャンギル106で12月19日から25日まで「メリー マッド クリスマス」ポップアップを開催する。順天の冬の庭とマッドチョコレート工場をモチーフに、冬の庭フォトゾーン、マッドチョコレートファクトリー、メディア演出のメリー マッド ツリー、グッズゾーンを設ける。卓上カレンダー、ミニバッグキーホルダー、キーキャップ、シーズン靴下、ルミブランケット、チョコレート、ハンドミラー、缶ケース、トレーなどのクリスマスエディショングッズと、モランなどコラボIP・地域作家のグッズを販売する。 Seongsu 聖水 Opening today 本日オープン 106 Yeonmujang-gil, Seongdong-gu, Seoul ソウル市城東区 ヨンムジャンギル106 106 Yeonmujang-gil, Seongsu 聖水 ヨンムジャンギル 106 Christmas edition goods · experiences クリスマスエディショングッズ・体験 Suncheon mascots Lumi &amp; Ttungi's Seongsu Christmas pop-up. 12/19–25, 7 days only. 順天市キャラクター ルミ・トゥンイの聖水クリスマスポップアップ。12/19–25の7日間限定。">
       <button type="button" class="nc-thumb" data-news="lumi-ttungi-merry-mud-seongsu" aria-label="루미뚱이 성수 팝업 '메리 머드 크리스마스', 19일 개막 — 7일 한정 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:4 / 5">
@@ -4086,7 +4080,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="jp"
+    <article class="news-card" data-nregion="jp" data-today="1"
       data-start="2026-12-19" data-end="2026-12-25" data-upd="12.19" data-status="live" data-cat="popup" data-chars="드래곤퀘스트" data-s="드래곤퀘스트 아일랜드 팝업, 도쿄 미나미아오야마 19일 — 오늘 개막 도쿄 미나미아오야마  니지겐노모리가 도쿄 미나미아오야마 PASONA SQUARE의 '드래곤퀘스트 아일랜드 윈터 카니발 2026' 안에 12월 19일부터 25일까지 7일 한정 팝업 스토어를 연다. 아와지시마 현장에서만 팔던 드래곤퀘스트 굿즈를 도쿄로 가져와, 몬스터즈4 아크릴 스탠드 1,650엔·크리스마스 아크릴 디오라마 2,640엔·수호 컬렉션 코스터 990엔과 '후쿠비키도 소'를 판다. 메탈릭 몬스터즈 갤러리 4종은 12/21부터 1인 1개 한정이다. 장소 PASONA SQUARE 광장 옆 Annex Aoyama (도쿄도 미나토구 미나미아오야마 3-1-30) 기간 2026.12.19(토)–12.25(금) · 11:00–19:00 입장 무료 굿즈·특전 クリアファイル 495엔, 아크릴 스탠드 1,650엔, 스테인드글라스풍 아크릴 코스터(수호 컬렉션 전 8종) 990엔, わたぼう 타월 1,650엔, 크리스마스 아크릴 디오라마 2,640엔, 크리스마스 핀배지(전 5종) 880엔, 리스 아크릴 키홀더(전 4종) 880엔. 후쿠비키도 소 1회 가격 미공개. 메탈릭 몬스터즈 갤러리 4종 12/21 발매·1인 1개 PASONA SQUARE Annex Aoyama 아와지시마 한정 굿즈·후쿠비키도 소 아와지시마에서만 팔던 굿즈를 도쿄로. 12/19–25 7일 한정, 무료 입장. PASONA SQUARE 광장 옆 Annex Aoyama · 도쿄도 미나토구 미나미아오야마 3-1-30 도보 약 5–8분 — PASONA SQUARE 광장 옆 Annex Aoyama 니지겐노모리 '윈터 카니발 2026' 행사장과 같은 자리 오모테산도역·고마고메역 안내 PASONA SQUARE 광장 연말 조명·트리 40cm 타마네기 슬라임 인형·호미롯 쿠션 등 2026-12-19 2026-12-25 오늘 개막 Dragon Quest Island pop-up in Minami-Aoyama, Tokyo opens Dec 19 — today ドラゴンクエスト アイランド ポップアップ、東京・南青山で12月19日 — 本日オープン Nijigen no Mori is opening a seven-day pop-up store from December 19 to 25 inside 'Dragon Quest Island Winter Carnival 2026' at PASONA SQUARE in Minami-Aoyama, Tokyo. Dragon Quest goods that used to be sold only at the Awaji Island site come to Tokyo, alongside the Monsters 4 acrylic stand at ¥1,650, the Christmas acrylic diorama at ¥2,640, the shield-collection coaster at ¥990 and a fukubiki lottery. Four Metallic Monsters Gallery items go on sale from 12/21, one per person. ニジゲンノモリは、東京・南青山のPASONA SQUAREで開催中の「ドラゴンクエスト アイランド ウィンターカーニバル2026」内に、12月19日から25日まで7日間限定のポップアップストアを開きます。淡路島の現地でしか買えなかったドラゴンクエストのグッズを東京へ持ち込み、モンスターズ4のアクリルスタンド1,650円、クリスマスアクリルジオラマ2,640円、盾コレクションのコースター990円、福引所などを販売。メタリックモンスターズギャラリーの4種は12/21からお一人様1個限りで販売します。 Minami-Aoyama, Tokyo 東京・南青山 Opening today 本日オープン Free 無料 Awaji Island-only goods and fukubiki lottery 淡路島限定グッズ・福引所 Goods once sold only on Awaji Island come to Tokyo. Seven days, 12/19–25, free entry. 淡路島だけで売っていたグッズを東京へ。12/19–25の7日間限定、入場無料。">
       <button type="button" class="nc-thumb" data-news="dq-island-aoyama" aria-label="드래곤퀘스트 아일랜드 팝업, 도쿄 미나미아오야마 19일 — 오늘 개막 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:1000 / 707">
@@ -4173,7 +4167,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="kr"
+    <article class="news-card" data-nregion="kr" data-today="1"
       data-start="2026-12-19" data-end="2027-01-17" data-upd="12.19" data-status="live" data-cat="popup" data-chars="가정교사 히트맨 리본" data-s="가히리 'damask code style fair', 애니메이트 홍대·부산 19일 개막 홍대  애니메이트가 TV애니 '가정교사 히트맨 REBORN!'의 공식 페어 'damask code style fair'를 12월 19일부터 2027년 1월 17일까지 홍대점과 부산점에서 연다. 관련 상품 구매·예약 15,000원마다 특전 책갈피 12종 중 1매를 랜덤으로 주고, 같은 기간 홍대·잠실롯데·부산 Gratte에서는 음식·유상 특전 1점마다 같은 책갈피를 준다. Gratte 유상 특전은 메뉴당 7,500원 추가 시 아크릴 코스터 1개(A·B 각 6종)다. 장소 애니메이트 홍대점 (AK&amp;홍대 5층, 서울 마포구 양화로 188) · 애니메이트 부산점 (롯데백화점 부산본점 지하 1층) 기간 2026.12.19(토)–2027.1.17(일) · 매장 영업시간 입장 매장 방문 · 별도 예약 공지 없음(혼잡 시 정리권·구매 제한 가능) 굿즈·특전 관련 상품 구매·예약 15,000원마다 책갈피 12종 중 1매 랜덤. Gratte 음식·유상 특전 1점마다 같은 책갈피. Gratte 유상 특전 아크릴 코스터 1개 7,500원 추가(A·B그룹 각 6종 중 선택). 굿즈 가격 미공개 애니메이트 홍대·부산 공식 페어 · 책갈피 12종 특전 가히리 damask code style fair. 15,000원마다 책갈피 12종 랜덤, Gratte 동시 개최. 애니메이트 홍대점 AK&amp;홍대 5층 (서울 마포구 양화로 188) · 애니메이트 부산점 (롯데백화점 부산본점 B1) 2호선·경의중앙선·공항철도 — AK&amp;홍대 5층 도보 1분 부산진구 가야대로 772 롯데백화점 부산본점 지하 1층 홍대입구역 부산점 홍대·잠실롯데·부산 카페에서 12종 도안 라떼·아이스크림·쿠키 홍대·부산 두 거점 2026-12-19 2027-01-17 오늘 개막 Reborn! 'damask code style fair' opens at animate Hongdae and Busan on Dec 19 リボーン「damask code style fair」、アニメイト弘大・釜山で12月19日開幕 Animate is running the official 'damask code style fair' for the TV anime 'Katekyo Hitman Reborn!' from December 19 to January 17, 2027 at its Hongdae and Busan stores. Every ₩15,000 of related goods bought or reserved earns one of 12 random bonus bookmarks, and the Hongdae, Jamsil Lotte and Busan Gratte cafes give the same bookmark per food or paid-bonus order. The Gratte paid bonus is an acrylic coaster (six types each in groups A and B) for ₩7,500 per menu item. アニメイトは、TVアニメ「家庭教師ヒットマンREBORN!」の公式フェア「damask code style fair」を12月19日から2027年1月17日まで弘大店と釜山店で開催します。関連商品の購入・予約15,000ウォンごとに特典しおり12種のうち1枚をランダム進呈し、同時期に弘大・蚕室ロッテ・釜山のGratteでもフード・有償特典1点ごとに同じしおりを配ります。Gratteの有償特典はメニュー1点につき7,500ウォン追加でアクリルコースター1個（A・B各6種）です。 Hongdae 弘大 Opening today 本日オープン Visit in store · no booking announced (tickets or purchase limits may apply when crowded) 店舗訪問・予約告知なし（混雑時は整理券・購入制限の可能性あり） Animate Hongdae · Busan アニメイト弘大・釜山 Official fair · 12 bookmark bonuses 公式フェア・しおり12種特典 Reborn! damask code style fair. One of 12 random bookmarks per ₩15,000, plus a Gratte cafe. リボーン damask code style fair。15,000ウォンごとにしおり12種ランダム、Gratteも同時開催。">
       <button type="button" class="nc-thumb" data-news="hitman-reborn-animate-kr" aria-label="가히리 'damask code style fair', 애니메이트 홍대·부산 19일 개막 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:1000 / 707">
@@ -4608,7 +4602,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="kr"
+    <article class="news-card" data-nregion="kr" data-today="1"
       data-start="2026-12-19" data-end="2027-08-31" data-upd="12.19" data-status="live" data-cat="exhibit" data-chars="포켓몬" data-s="포켓몬 화석 박물관, 국립광주과학관 국내 첫 개막 — 성인 15,000원 광주  도쿄 국립과학박물관과 포켓몬이 함께 기획한 특별전 '포켓몬 화석 박물관'이 12월 19일부터 2027년 8월 31일까지 국립광주과학관 기획전시실에서 열린다. 일본 15개 기관을 돌며 누적 관람객 120만 명을 기록하고 미국 시카고 필드 자연사박물관에서 열린 전시로, 국내에서는 처음이자 일본 밖에서는 두 번째 개최다. 화석에서 복원되는 포켓몬과 실제 화석을 나란히 놓고 닮은 점과 다른 점을 찾는 구성으로, 길이 10m 타르보사우루스 골격 표본과 폭군포켓몬 견고라스, 암몬나이트 화석과 소용돌이포켓몬 암나이트, 익룡 발자국까지 비교 전시한다. 하루 5회차(09:30·11:00·13:30·15:00·16:30) 90분제 사전예약으로 운영하고, 성인 15,000원·청소년·어린이 10,000원·유아 5,000원이며 본관 관람이 포함된다. 장소 국립광주과학관 기획전시실(1층) — 전남광주통합특별시 북구 첨단과기로 235 기간 2026.12.19–2027.8.31 · 09:30–18:00 · 매주 월요일 휴관(공휴일이면 다음 날) · 12/19 이전 12/18은 개막식·미디어데이로 일반 관람 없음 입장 전 관람객 사전예약 필수(90분 5회차) · 특별전 입장권에 본관 관람 포함 · 24개월 미만 무료 요금 성인(20세 이상) 15,000원(단체 14,000) · 청소년·어린이(7~19세) 10,000원(단체 9,000) · 유아(24개월~6세) 5,000원(단체 4,000) 특전 12/19–31 입장객에게 트리플패스권 증정 · 포켓몬 HOME 방문 기념 메달 2종(회장별 상이) 국립광주과학관 1F 화석·포켓몬 비교 전시 국립광주과학관 기획전시실, 12/19~2027.8.31. 09:30–18:00 90분 5회차 · 월 휴관 · 성인 15,000원. 전남광주통합특별시 북구 첨단과기로 235 국립광주과학관 기획전시실(1층) 국립광주과학관 정류장 — 09·16·23·30·34·51·82·193번 / 앰코코리아 정류장 — 급행03·03·46·51·91·193번 과학관 주차장 09:00–18:00 · 일반차 1일 2,000원(입차 30분 무료) · 카드 전용 무인정산기 호남고속도로 광산IC → 첨단단지 방면 → 터널 지나 2km 직진 후 좌측 버스 주차 자차 타르보사우루스 10m 골격과 견고라스, 암몬나이트와 암나이트를 나란히 전시 해남공룡박물관 협조로 실제 익룡 발자국 화석 전시 특별전 개막에 맞춰 새로 단장한 자연사관을 함께 관람 2026-12-19 2027-08-31 오늘 개막 Pokémon Fossil Museum opens first in Korea at Gwangju Science Museum — adults 15,000 won ポケモン化石博物館、国立光州科学館で韓国初開催 — 大人15,000ウォン The special exhibition 'Pokémon Fossil Museum', planned jointly by the National Museum of Nature and Science in Tokyo and Pokémon, runs at the Gwangju National Science Museum planning hall from 19 December to 31 August 2027. It has toured 15 Japanese institutions to 1.2 million visitors and shown at the Field Museum in Chicago, and this is its first Korean and second non-Japanese venue. It places Pokémon restored from fossils beside real fossils to compare, with a 10 m Tyrannosaurus skeleton and the tyrant Pokémon Tyrantrum, ammonite fossils and Omanyte, and pterosaur footprints. It runs five 90-minute slots a day (09:30, 11:00, 13:30, 15:00, 16:30) by advance booking, at 15,000 won for adults, 10,000 for teens and children and 5,000 for toddlers, and the ticket includes the main hall. 東京・国立科学博物館とポケモンが共同企画した特別展「ポケモン化石博物館」が12月19日から2027年8月31日まで国立光州科学館企画展示室で開かれる。日本15機関を巡回して累計120万人を記録し、米国シカゴのフィールド自然史博物館でも開催された展示で、韓国では初、日本国外では2か所目。化石から復元されるポケモンと実際の化石を並べ、似ている点と違う点を探す構成で、長さ10mのタルボサウルス骨格標本とボスゴドラ、アンモナイト化石とオムナイト、翼竜の足跡まで比較展示する。1日5回（09:30・11:00・13:30・15:00・16:30）の90分制で事前予約制、大人15,000ウォン・青少年・子ども10,000ウォン・幼児5,000ウォンで本館観覧を含む。 Gwangju 光州 Opening today 本日オープン Gwangju Science Museum 1F 国立光州科学館1F Fossils vs Pokémon exhibit 化石・ポケモン比較展示 Gwangju Science Museum planning hall, 12/19–2027.8.31. 09:30–18:00, five 90-minute slots · closed Mondays · adults 15,000 won. 国立光州科学館企画展示室、12/19〜2027.8.31。09:30–18:00の90分5回制 · 月曜休館 · 大人15,000ウォン。">
       <button type="button" class="nc-thumb" data-news="pokemon-fossil-gwangju" aria-label="포켓몬 화석 박물관, 국립광주과학관 국내 첫 개막 — 성인 15,000원 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:1000 / 1408">
@@ -4637,7 +4631,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="kr"
+    <article class="news-card" data-nregion="kr" data-today="1"
       data-start="2026-12-19" data-end="2026-12-25" data-upd="12.19" data-status="live" data-cat="popup" data-chars="P1KIDS" data-s="P1KIDS Wish Star, 타임스퀘어 12/19 — MD 12종 6,000~72,000원 영등포  피원하모니의 공식 캐릭터 P1KIDS가 세 번째 팝업 '2026 P1KIDS CHARACTER POP-UP [P1KIDS Wish Star]'를 12월 19일부터 25일까지 영등포 타임스퀘어 1층 아트리움A에서 연다. 별을 안은 여섯 멤버 캐릭터로 MD 12종을 냈고, 스타 허그 봉제 키링 25,000원(6종·멤버 포토카드 1장 동봉), 스타 파우치 키링 20,000원, 랜덤 댕글 봉제 키링 12,000원, 3D 스티커 12,000원, 스탠딩 스티커 10,000원, 아크릴 헤어핀 10,000원(6종), 데스크 피규어 18,000원, 랜덤 스마트폰 피규어 15,000원, 볼캡 35,000원, 후디 72,000원, 랜덤 납작 PVC 키링 9,000원, 랜덤 아크릴 키링 6,000원이다. MD 5만 원 이상 구매 시 미공개 포토카드 6종 중 1장이 랜덤으로 들어가고 사인 포토카드도 섞여 있으며, 랜덤 PVC·아크릴 키링 금액은 특전 합산에서 빠진다. 장소 영등포 타임스퀘어 1층 아트리움A (서울 영등포구 영중로 15) 기간 2026.12.19–12.25 · 10:30–20:00 (공식 MD 공지 기준 · 아티스트 공지에는 22:00으로 적혀 있어 방문 전 확인 필요) 입장 별도 예약 공지 없음 · 현장 방문(혼잡 시 입장 제한 가능) 굿즈·특전 MD 12종 6,000~72,000원 — 스타 허그 봉제 키링 25,000(6종·포토카드 1) · 스타 파우치 키링 20,000 · 랜덤 봉제 키링 12,000 · 3D 스티커 12,000 · 스탠딩 스티커 10,000 · 아크릴 헤어핀 10,000 · 데스크 피규어 18,000 · 랜덤 스마트폰 피규어 15,000 · 볼캡 35,000 · 후디 72,000 · 랜덤 PVC 키링 9,000 · 랜덤 아크릴 키링 6,000 / 5만 원 이상 미공개 포토카드 6종 랜덤 1장 + 사인 포토카드 랜덤 타임스퀘어 1F 아트리움A P1KIDS MD 12종 영등포 타임스퀘어 1F 아트리움A, 12/19~12/25 7일. 10:30–20:00. MD 12종 6,000~72,000원 · 5만원 이상 포토카드. 서울특별시 영등포구 영중로 15 타임스퀘어 1층 아트리움A 1호선 영등포역 · 5호선 영등포시장역 — 타임스퀘어 지하 연결 타임스퀘어 주차장 — 구매 시 할인은 현장 확인 1층 아트리움A — 중앙 광장 행사 공간 전철 주차 층 안내 여섯 멤버 캐릭터를 별 하나로 통일한 매장 — Wish Star 공간 봉제 키링·데스크 피규어·후디에 멤버 포토카드 동봉 2026-12-19 2026-12-25 오늘 개막 P1KIDS Wish Star at Times Square 12/19 — 12 MD items, 6,000–72,000 won P1KIDS Wish Star、タイムズスクエアで12/19 — MD12種6,000〜72,000ウォン P1KIDS, the official character of P1Harmony, holds its third pop-up '2026 P1KIDS CHARACTER POP-UP [P1KIDS Wish Star]' at Times Square 1F Atrium A in Yeongdeungpo from 19 to 25 December. Twelve MD items feature the six member characters holding a star: Star Hug plush keyring 25,000 won (6 designs with a member photocard), Star Pouch keyring 20,000, random dangle plush keyring 12,000, 3D sticker 12,000, standing sticker 10,000, acrylic hair pin 10,000 (6 designs), desk figure 18,000, random smartphone figure 15,000, ball cap 35,000, hoodie 72,000, random flat PVC keyring 9,000 and random acrylic keyring 6,000. Over 50,000 won of MD includes one random unreleased photocard from 6 designs with signed photocards mixed in, and the random PVC and acrylic keyrings do not count toward that total. ピワンハーモニーの公式キャラクターP1KIDSが3回目のポップアップ「2026 P1KIDS CHARACTER POP-UP [P1KIDS Wish Star]」を12月19日から25日まで、永登浦タイムズスクエア1階アトリウムAで開く。星を抱いた6人のメンバーキャラクターでMD12種を用意し、スター・ハグぬいぐるみキーホルダー25,000ウォン（6種・メンバーフォトカード1枚付き）、スターポーチキーホルダー20,000ウォン、ランダムダングルぬいぐるみキーホルダー12,000ウォン、3Dステッカー12,000ウォン、スタンディングステッカー10,000ウォン、アクリルヘアピン10,000ウォン（6種）、デスクフィギュア18,000ウォン、ランダムスマホフィギュア15,000ウォン、ボールキャップ35,000ウォン、フーディー72,000ウォン、ランダムフラットPVCキーホルダー9,000ウォン、ランダムアクリルキーホルダー6,000ウォン。MD5万ウォン以上で未公開フォトカード6種から1枚がランダムで入り、サイン入りフォトカードも混ざる。ランダムPVC・アクリルキーホルダーの金額は特典合算から外れる。 Yeongdeungpo 永登浦 Opening today 本日オープン Times Square 1F Atrium A タイムズスクエア1FアトリウムA 12 P1KIDS MD items P1KIDS MD12種 Times Square 1F Atrium A, Yeongdeungpo, 12/19–12/25 for 7 days. 10:30–20:00. 12 MD items 6,000–72,000 won · photocards over 50,000 won. 永登浦タイムズスクエア1FアトリウムA、12/19〜12/25の7日間。10:30–20:00。MD12種6,000〜72,000ウォン · 5万ウォン以上でフォトカード。">
       <button type="button" class="nc-thumb" data-news="p1kids-wish-star" aria-label="P1KIDS Wish Star, 타임스퀘어 12/19 — MD 12종 6,000~72,000원 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:5 / 4">
@@ -4927,7 +4921,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="kr" data-owned="치이카와"
+    <article class="news-card" data-nregion="kr" data-owned="치이카와" data-today="1"
       data-start="2026-12-19" data-end="2027-03-24" data-upd="12.19" data-status="live" data-cat="exhibit" data-chars="치이카와" data-s="에버랜드 × 먼작귀 '홀리데이 위시', 96일 겨울축제 용인 치이카와 에버랜드가 12월 19일부터 2027년 3월 24일까지 96일간 먼작귀와 겨울축제 '홀리데이 위시'를 연다. 정문 글로벌페어에 10m 트리와 5m 대형 조형물을 세우고, 나비의 꿈꾸는 정원·스카이크루즈·로얄쥬빌리캐로셀을 먼작귀로 꾸몄다. 별별상점에서는 판다·유원지 라인 인형과 키링 13종(39,000원·25,000~27,000원)을 상품별 1인 1개로 판다. 장소 에버랜드 글로벌페어·그랜드엠포리엄·메모리얼샵 (경기 용인시 처인구 포곡읍 에버랜드로 199) 기간 2026.12.19–2027.3.24 · 파크 운영시간 기준 (메모리얼샵은 월·화 휴점) 입장 파크 입장권 별도 · 별별상점은 입장 후 이용, 별도 예약 공지 없음 굿즈·특전 오리지널 13종 — 인형 각 39,000원, 봉제 키링 25,000(판다)·27,000원(유원지). 상품별 1인 1개. MD 5만원↑ 랜덤 핀배지, F&amp;B 2.5만원↑ 포토카드(영수증 합산 불가) 에버랜드 글로벌페어 인형·키링 13종 파크 전체를 먼작귀로 덮은 96일 겨울축제. 10m 트리·5m 조형물·어트랙션 3곳 + 별별상점 13종. 에버랜드 글로벌페어·그랜드엠포리엄·메모리얼샵 · 경기 용인시 처인구 포곡읍 에버랜드로 199 5002번 직행좌석버스 약 79분 + 도보 3분, 총 86분(2026.12.19 09:00 기준 조회) 웰컴존·먼작귀 트리(10m)·ABR(5m)이 정문에서 도보권 강남역 → 전대3리 정문 글로벌페어 먼작귀 트리 10m · ABR 5m · 웰컴존 · 네컷포토(유료) 나비의 꿈꾸는 정원·스카이크루즈·로얄쥬빌리캐로셀을 먼작귀로 연출 먼작귀 캐릭터 포토타임(트리 앞) · 위시 월 소원지 2026-12-19 2027-03-24 오늘 개막 Everland × Chiikawa 'Holiday Wish', a 96-day winter festival エバーランド × ちいかわ「ホリデーウィッシュ」、96日間の冬フェス Everland runs 'Holiday Wish' with Chiikawa for 96 days from 19 December to 24 March 2027. A 10m tree and a 5m figure stand at the Global Fair by the main gate, and the Butterfly Garden, Sky Cruise and Royal Jubilee Carousel are dressed in Chiikawa. The Byeolbyeol Shop sells 13 panda and amusement-park plush and keyrings (₩39,000; ₩25,000–27,000), one per person per item. エバーランドは12月19日から2027年3月24日まで96日間、ちいかわと冬フェス「ホリデーウィッシュ」を開催。正門のグローバルフェアに10mツリーと5mの大型フィギュアを設置し、蝶の夢見る庭園・スカイクルーズ・ロイヤルジュビリーカルーセルをちいかわで演出。ビョルビョル商店ではパンダ・遊園地ラインのぬいぐるみとキーホルダー13種（39,000ウォン・25,000〜27,000ウォン）を品目ごとに1人1個で販売。 Yongin 龍仁 Chiikawa ちいかわ Opening today 本日オープン Park admission separate · the Byeolbyeol Shop is inside the park, no booking announced パーク入場券は別途・ビョルビョル商店は入場後に利用、予約案内なし Everland Global Fair エバーランド グローバルフェア 13 plush and keyrings ぬいぐるみ・キーホルダー13種 A 96-day winter festival covering the whole park in Chiikawa: 10m tree, 5m figure, three attractions and 13 items at the shop. パーク全体をちいかわで覆う96日間の冬フェス。10mツリー・5mフィギュア・アトラクション3か所＋ビョルビョル商店13種。">
       <button type="button" class="nc-thumb" data-news="everland-chiikawa-holiday" aria-label="에버랜드 × 먼작귀 '홀리데이 위시', 96일 겨울축제 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:1 / 1">
@@ -4956,7 +4950,7 @@
         </div>
       </div>
     </article>
-    <article class="news-card" data-nregion="jp" data-owned="치이카와"
+    <article class="news-card" data-nregion="jp" data-owned="치이카와" data-today="1"
       data-start="2026-12-19" data-end="2027-01-17" data-upd="12.19" data-status="live" data-cat="popup" data-chars="치이카와" data-s="'치이카와 포켓' 5탄 굿즈, 전국 5개 도시 팝업 순회 이케부쿠로 치이카와 게임 앱 '치이카와 포켓' 공식 굿즈 5탄이 12월 19일 발매된다. 백설공주·서커스 테마로 낸 19종이며 마스코트 7종 각 2,200엔, 사과 머그 2,200엔, 토트백 3,630엔이다. 같은 날 도쿄 세이부 이케부쿠로 본점 1층에서 팝업이 열리고 센다이·오사카·나고야·후쿠오카로 이어진다. 2,200엔 이상 구매 시 전용 쇼퍼와 게임 내 홈아이템 스티커를 준다. 장소 세이부 이케부쿠로 본점 1층 특설회장(메이지도리 쪽) → 센다이·오사카·나고야·후쿠오카 순회 기간 도쿄 2026.12.19–2027.1.17 · 10:00–20:00 (센다이 12.25–1.11, 오사카 12.26–1.12, 나고야 1.16–1.31, 후쿠오카 1.29–2.14) 입장 별도 예약 공지 없음 · 회장별 최신 안내 확인 굿즈·특전 백설공주 마스코트 7종 각 2,200엔·사과 머그 2,200엔·토트백 3,630엔, 서커스 아크릴 스탠드 495엔 등 19종. 품목별 1인 1점(트레이딩은 1BOX까지). 2,200엔↑ 전용 쇼퍼 + 홈아이템 스티커(시리얼로 게임 아이템) 세이부 이케부쿠로 1F 굿즈 19종 게임 앱 '치이카와 포켓' 5탄. 백설공주·서커스 19종과 도쿄 시작 5개 도시 순회 팝업. 세이부 이케부쿠로 본점 1층 특설회장(메이지도리 쪽) · 도쿄 도시마구 미나미이케부쿠로 1-28-1 JR·도쿄메트로·세이부·도부 — 백화점 직결(도보 1분 이내) 치이카와 포켓 굿즈 스토어 — 발매일 11:00 시작 이케부쿠로역 공식 온라인 스토어 백설공주·서커스 — 피크닉 테마 신작 2종 추가 도쿄·센다이·오사카·나고야·후쿠오카 5개 도시 2026-12-19 2027-01-17 오늘 개막 Chiikawa Pocket vol. 5 goods tour five cities 『ちいかわぽけっと』第5弾グッズ、全国5都市を巡回 Wave 5 of the Chiikawa Pocket official goods goes on sale on 19 December: 19 items on Snow White and circus themes, with mascots at ¥2,200 each, an apple mug at ¥2,200 and a tote at ¥3,630. A pop-up opens the same day on the first floor of Seibu Ikebukuro and continues to Sendai, Osaka, Nagoya and Fukuoka. Spending ¥2,200 or more brings a dedicated shopper and a home-item sticker for the game. ゲームアプリ『ちいかわぽけっと』公式グッズ第5弾が12月19日に発売。白雪姫・サーカスをテーマにした19種で、マスコット7種は各2,200円、りんごのマグカップ2,200円、トートバッグ3,630円。同日、東京・西武池袋本店1階でポップアップが始まり、仙台・大阪・名古屋・福岡へ続く。2,200円以上の購入で専用ショッパーとゲーム内ホームアイテムのステッカーを進呈。 Ikebukuro 池袋 Chiikawa ちいかわ Opening today 本日オープン No booking notice · check each venue's latest guidance 予約案内なし・会場ごとの最新案内を確認 Seibu Ikebukuro 1F 西武池袋1階 19 goods items グッズ19種 Wave 5 of the Chiikawa Pocket game app: 19 Snow White and circus items, plus a five-city pop-up tour starting in Tokyo. ゲームアプリ『ちいかわぽけっと』第5弾。白雪姫・サーカスの19種と、東京発の5都市巡回ポップアップ。">
       <button type="button" class="nc-thumb" data-news="chiikawa-pocket-5th" aria-label="'치이카와 포켓' 5탄 굿즈, 전국 5개 도시 팝업 순회 — 상세 리포트 열기">
         <span class="nc-media is-contain" style="--nc-ar:800 / 420">
@@ -9840,7 +9834,12 @@ window.__I18N_DICT = {"캐릭터 콜라보 & 굿즈 턴키 매거진":["Characte
         var su  = (over && over.status !== undefined) ? over.status : st.status;
         var ca  = (over && over.cat !== undefined) ? over.cat : st.cat;
         if(nat !== "all"){
-          if(nat === "owned" ? !c.hasAttribute("data-owned") : c.getAttribute(cfg.natAttr) !== nat) return false;
+          if(nat === "owned"){
+            if(!c.hasAttribute("data-owned")) return false;
+          } else if(nat === "today"){
+            /* v65 — 오늘 개막 탭: 배지가 '오늘 개막'인 카드만(data-today). */
+            if(!c.hasAttribute("data-today")) return false;
+          } else if(c.getAttribute(cfg.natAttr) !== nat) return false;
         }
         if(ch !== "all"){
           if((" " + (c.getAttribute("data-chars") || "") + " ").indexOf(" " + ch + " ") === -1) return false;
@@ -9862,10 +9861,11 @@ window.__I18N_DICT = {"캐릭터 콜라보 & 굿즈 턴키 매거진":["Characte
       }
       function pad(n){ return (n < 10 ? "0" : "") + n; }
       function setN(el, n){
+        var v = el.hasAttribute("data-nopad") ? String(n) : pad(n);
         var i = el.querySelector("i");
-        if(i){ i.textContent = pad(n); return; }
+        if(i){ i.textContent = v; return; }
         var s = el.querySelector("span");
-        if(s) s.textContent = pad(n);
+        if(s) s.textContent = v;
       }
 
       var shown = [];
