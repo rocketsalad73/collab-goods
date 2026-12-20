@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /partner/
 
 Sitemap: https://rocketsalad73.github.io/collab-goods/sitemap.xml
